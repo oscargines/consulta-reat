@@ -11,7 +11,7 @@ Aplicación Android nativa en **Kotlin** con **Jetpack Compose** y arquitectura 
 │ UI (Compose)                                           │
 │  PantallaPrincipal · ConsultaScreen · ResultadoScreen  │
 │  HistorialScreen · BaremoScreen · InspeccionScreen     │
-│  AcercaDeScreen                                        │
+│  RestriccionesScreen · AcercaDeScreen                  │
 │  AppNavigation                                         │
 └──────────────▲──────────────────────▲──────────────────┘
                │ StateFlow (UiState)  │ eventos (onConsultar, ...)
@@ -38,14 +38,15 @@ Aplicación Android nativa en **Kotlin** con **Jetpack Compose** y arquitectura 
 
 ### 1. UI (`ui/`)
 
-- **`AppNavigation.kt`** – `NavHost` con las rutas `inicio`, `consultas`, `historial`, `excepciones`, `inspeccion-trans-escolar`, `baremo` y `acercade`. La barra inferior de navegación solo se muestra fuera de la pantalla principal; la inspección escolar solo se abre desde su tarjeta de inicio.
-- **`PantallaPrincipal.kt`** – Logo, nombre y tarjetas de acceso. El orden inferior incluye Baremo sancionador, Inspección Trans Escolar y Acerca de.
+- **`AppNavigation.kt`** – `NavHost` con las rutas `inicio`, `consultas`, `historial`, `restricciones`, `excepciones`, `inspeccion-trans-escolar`, `baremo` y `acercade`. La barra inferior de navegación solo se muestra fuera de la pantalla principal; la inspección escolar y las restricciones solo se abren desde su tarjeta de inicio.
+- **`PantallaPrincipal.kt`** – Logo, nombre y tarjetas de acceso. El orden inferior incluye Restricciones de circulación, Baremo sancionador, Inspección Trans Escolar y Acerca de.
 - **`ConsultaScreen.kt`** – Formulario (tipo de consulta, tipo de identificación, campo de texto) y `CaptchaWebView` para resolver el CAPTCHA de la web oficial cuando aparece. Muestra un indicador de carga durante las consultas.
 - **`ResultadoScreen.kt`** – Tarjetas con estado (vigente / en trámite / caducada) y detalle expandible. Cada valor se pinta debajo de su etiqueta.
 - **`HistorialScreen.kt`** – Lista de consultas guardadas con acceso al detalle y borrado.
 - **`BaremoScreen.kt`** – Consulta local de infracciones, con búsqueda, filtros por índice/gravedad, agrupación por subíndice y detalle normativo.
 - **`InspeccionTransEscolarScreen.kt`** – Consulta de matrícula, datos del autobús, cálculo de antigüedad al 1 de septiembre, avisos de antigüedad/autorización y checklist operativo del RD 443/2001 con modales consecutivos del codificado DGT.
 - **`CoeficienteCaracteristicoScreen.kt`** – Cálculo del coeficiente característico del tacógrafo y detección de fraude a partir de Wa/La de activación y Wp/Lp del último calibrado periódico.
+- **`RestriccionesScreen.kt`** – Mapa osmdroid, geolocalización, alertas de proximidad/ZBE y listado agrupado por provincia.
 - **`AcercaDeScreen.kt`** – Información legal, versión y enlaces a las fuentes.
 
 ### 2. ViewModel (`ui/viewmodel/`)
@@ -84,6 +85,8 @@ Orquesta las fuentes de datos y el historial. Decide qué fuente usar:
 - **`cache/HistorialCache.kt`** – historial en `DataStore` (Preferences) con límite de 20 registros, retención de 30 días y deduplicación.
 - **`baremo/BaremoDatabase.kt`** – copia la base SQLite incluida en assets al almacenamiento privado de Android.
 - **`baremo/BaremoRepository.kt`** – consulta índices e infracciones; aplica filtros SQL y normaliza la búsqueda libre para admitir acentos opcionales.
+- **`restricciones/`** – modelos, base DGT 2026, ZBE, evaluador, loader y repositorios DATEX v3/v1 con caché de 10 minutos.
+- **`geo/` y `location/`** – distancia/polígonos, resolución de provincia por `Geocoder` o centroide y ubicación con `LocationManager`.
 - **`ui/inspeccion/InspeccionTransEscolarScreen.kt`** – usa la consulta `VEHICULO + MATRICULA`, reutiliza el OCR y el CAPTCHA, y mantiene el estado local de las casillas y de los avisos.
 
 ### Consulta local del baremo sancionador
@@ -91,6 +94,16 @@ Orquesta las fuentes de datos y el historial. Decide qué fuente usar:
 El baremo se distribuye como `app/src/main/assets/BasermoSancionador.db`. `BaremoDatabase` lo copia al directorio privado de bases de datos de Android en el primer acceso. La versión incluida es la 7.3 y contiene 1.066 infracciones.
 
 La pantalla muestra los índices como una lista seleccionable. Los resultados se ordenan por índice, subíndice y código, y se presentan agrupados por subíndice para facilitar la consulta cuando se aplican los filtros de gravedad.
+
+## Flujo de restricciones de circulación
+
+1. La pantalla solicita ubicación y resuelve la provincia actual.
+2. `RestriccionesLoader` carga la base propia (si existe), la ZBE empaquetada y los tres feeds DATEX en paralelo.
+3. `RestriccionEvaluator` filtra por vigencia y horarios, agrupa por provincia y calcula alertas a menos de 2 km o dentro de una ZBE.
+4. Los datos se pintan en el mapa y en la lista; los registros sin geometría se muestran como aviso.
+5. El refresco manual fuerza DATEX y actualiza la caché.
+
+Detalle completo en [Restricciones de circulación](RESTRICCIONES_CIRCULACION.md).
 
 ## Flujo de una consulta
 

@@ -83,6 +83,9 @@ import com.oscar.consultareat.data.adr.AdrTablaAItem
 import com.oscar.consultareat.data.adr.AdrTablaBItem
 import com.oscar.consultareat.data.adr.AdrDisposicionExplotacion
 import com.oscar.consultareat.data.adr.AdrDisposicionesExplotacionRepository
+import com.oscar.consultareat.data.adr.AdrDisposicionEspecial
+import com.oscar.consultareat.data.adr.AdrDisposicionesEspecialesRepository
+import com.oscar.consultareat.data.adr.extraerCodigosDisposicionesEspeciales
 import com.oscar.consultareat.data.adr.CORRECCIONES_TABLA_A
 import com.oscar.consultareat.data.adr.AdrInstruccionEmbalaje
 import com.oscar.consultareat.data.adr.AdrInstruccionesEmbalajeRepository
@@ -182,6 +185,9 @@ fun AdrConsultaOnuScreen(
     val disposicionesExplotacionRepository = remember {
         AdrDisposicionesExplotacionRepository(context)
     }
+    val disposicionesEspecialesRepository = remember {
+        AdrDisposicionesEspecialesRepository(context)
+    }
     val scope = rememberCoroutineScope()
     var codigoInstruccion by remember { mutableStateOf<String?>(null) }
     var instruccionEmbalaje by remember { mutableStateOf<AdrInstruccionEmbalaje?>(null) }
@@ -194,6 +200,13 @@ fun AdrConsultaOnuScreen(
     var cargandoExplotacion by remember { mutableStateOf(false) }
     var errorExplotacion by remember { mutableStateOf<String?>(null) }
     var notasExplotacion by remember { mutableStateOf<List<String>>(emptyList()) }
+    var codigosEspeciales by remember { mutableStateOf<List<String>?>(null) }
+    var disposicionesEspeciales by remember {
+        mutableStateOf<List<AdrDisposicionEspecial>>(emptyList())
+    }
+    var cargandoEspeciales by remember { mutableStateOf(false) }
+    var errorEspeciales by remember { mutableStateOf<String?>(null) }
+    var notasEspeciales by remember { mutableStateOf<List<String>>(emptyList()) }
 
     val abrirInstruccion: (String) -> Unit = { codigo ->
         codigoInstruccion = codigo
@@ -247,6 +260,38 @@ fun AdrConsultaOnuScreen(
                     "No se pudieron consultar las disposiciones del ADR 2025: ${exception.message}"
             } finally {
                 cargandoExplotacion = false
+            }
+        }
+    }
+
+    val abrirDisposicionesEspeciales: (String) -> Unit = { value ->
+        val codigos = extraerCodigosDisposicionesEspeciales(value)
+        notasEspeciales = codigos
+            .filter { it.original != it.normalizado }
+            .map {
+                "La disposición ${it.original} de la Tabla A del BOE se ha interpretado como ${it.normalizado} conforme al ADR 2025."
+            }
+        codigosEspeciales = codigos.map { it.original }
+        disposicionesEspeciales = emptyList()
+        errorEspeciales = null
+        cargandoEspeciales = true
+        scope.launch {
+            try {
+                val encontradas = withContext(Dispatchers.IO) {
+                    codigos.mapNotNull { disposicionesEspecialesRepository.buscar(it.normalizado) }
+                }
+                disposicionesEspeciales = encontradas
+                val noEncontradas =
+                    codigos.map { it.normalizado }.toSet() - encontradas.map { it.codigo }.toSet()
+                if (noEncontradas.isNotEmpty()) {
+                    errorEspeciales =
+                        "No se han encontrado en el ADR 2025 las disposiciones ${noEncontradas.joinToString()}."
+                }
+            } catch (exception: SQLiteException) {
+                errorEspeciales =
+                    "No se pudieron consultar las disposiciones especiales del ADR 2025: ${exception.message}"
+            } finally {
+                cargandoEspeciales = false
             }
         }
     }
@@ -419,7 +464,8 @@ fun AdrConsultaOnuScreen(
                                     DetalleTablaAItem(
                                         item = detalle,
                                         onInstruccionClick = abrirInstruccion,
-                                        onExplotacionClick = abrirDisposicionesExplotacion
+                                        onExplotacionClick = abrirDisposicionesExplotacion,
+                                        onDisposicionesEspecialesClick = abrirDisposicionesEspeciales
                                     )
                                 }
                             } else {
@@ -541,6 +587,72 @@ fun AdrConsultaOnuScreen(
                                 }
                             )
                         }
+
+                        codigosEspeciales?.let { codigos ->
+                            AlertDialog(
+                                onDismissRequest = { codigosEspeciales = null },
+                                title = { Text("Disposiciones especiales (cap. 3.3)") },
+                                text = {
+                                    if (cargandoEspeciales) {
+                                        androidx.compose.material3.CircularProgressIndicator()
+                                    } else {
+                                        Column(
+                                            modifier = Modifier
+                                                .heightIn(max = 440.dp)
+                                                .verticalScroll(rememberScrollState()),
+                                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                                        ) {
+                                            if (codigos.isEmpty()) {
+                                                Text("No se han encontrado códigos de disposición.")
+                                            }
+                                            disposicionesEspeciales.forEach { disposicion ->
+                                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                    Text(
+                                                        disposicion.codigo,
+                                                        style = MaterialTheme.typography.titleSmall,
+                                                        color = AzulInstitucional,
+                                                        fontWeight = FontWeight.Bold
+                                                    )
+                                                    Text(
+                                                        disposicion.contenido,
+                                                        style = MaterialTheme.typography.bodySmall
+                                                    )
+                                                    Text(
+                                                        "ADR 3.3 · página ${disposicion.paginaInicio}" +
+                                                            if (disposicion.paginaInicio == disposicion.paginaFin) {
+                                                                ""
+                                                            } else {
+                                                                "–${disposicion.paginaFin}"
+                                                            },
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = TextoSecundario
+                                                    )
+                                                }
+                                            }
+                                            notasEspeciales.forEach { nota ->
+                                                Text(
+                                                    nota,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = TextoSecundario
+                                                )
+                                            }
+                                            errorEspeciales?.let { error ->
+                                                Text(
+                                                    error,
+                                                    color = MaterialTheme.colorScheme.error,
+                                                    style = MaterialTheme.typography.bodySmall
+                                                )
+                                            }
+                                        }
+                                    }
+                                },
+                                confirmButton = {
+                                    TextButton(onClick = { codigosEspeciales = null }) {
+                                        Text("Aceptar")
+                                    }
+                                }
+                            )
+                        }
                     }
                 }
 
@@ -639,7 +751,8 @@ private fun ResultadoItem(
 private fun DetalleTablaAItem(
     item: AdrTablaAItem,
     onInstruccionClick: (String) -> Unit,
-    onExplotacionClick: (String) -> Unit
+    onExplotacionClick: (String) -> Unit,
+    onDisposicionesEspecialesClick: (String) -> Unit
 ) {
     val numeroPeligro = item.numeroPeligro?.trim()
     val descripcionPeligro = numeroPeligro?.let(AdrNumeroPeligro::descripcion)
@@ -701,7 +814,11 @@ private fun DetalleTablaAItem(
             item.instruccionesEmbalaje?.let {
                 if (it.isNotBlank()) InstruccionesEmbalajeItem(it, onInstruccionClick)
             }
-            item.disposicionesEspeciales?.let { if (it.isNotBlank()) DatoItem("Disp. especiales", it) }
+            item.disposicionesEspeciales?.let {
+                if (it.isNotBlank()) {
+                    DatoItem("Disp. especiales", it, onClick = { onDisposicionesEspecialesClick(it) })
+                }
+            }
             item.disposicionesTransporteBultos?.let { if (it.isNotBlank()) DatoItem("Transporte bultos", it) }
             item.disposicionesTransporteGranel?.let { if (it.isNotBlank()) DatoItem("Transporte granel", it) }
             item.disposicionesCargaDescarga?.let { if (it.isNotBlank()) DatoItem("Carga/descarga", it) }

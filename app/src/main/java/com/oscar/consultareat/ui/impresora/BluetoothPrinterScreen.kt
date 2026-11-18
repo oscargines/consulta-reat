@@ -129,11 +129,12 @@ private fun BluetoothDevice.toScannedBluetoothPrinter(ctx: Context): ScannedBlue
     )
 }
 
+@SuppressLint("MissingPermission")
 private fun BluetoothAdapter.cancelDiscoverySafely(ctx: Context) {
     runCatching { this.cancelDiscovery() }.onFailure { Log.w(BT_TAG, "cancelDiscovery failed", it) }
 }
 
-@SuppressLint("MissingPermission")
+@SuppressLint("MissingPermission", "LocalContextGetResourceValueCall")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BluetoothPrinterScreen(

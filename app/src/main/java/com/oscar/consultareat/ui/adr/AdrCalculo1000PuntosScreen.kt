@@ -1,5 +1,6 @@
 package com.oscar.consultareat.ui.adr
 
+import android.database.sqlite.SQLiteException
 import androidx.activity.viewModels
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -32,6 +34,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -48,6 +51,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,6 +62,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
@@ -65,9 +70,12 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.oscar.consultareat.R
 import com.oscar.consultareat.data.adr.AdrDatabase
+import com.oscar.consultareat.data.adr.AdrDisposicionEspecial
+import com.oscar.consultareat.data.adr.AdrDisposicionesEspecialesRepository
 import com.oscar.consultareat.data.adr.AdrMercanciaCalculo
 import com.oscar.consultareat.data.adr.AdrRepository
 import com.oscar.consultareat.data.adr.AdrTablaAItem
+import com.oscar.consultareat.data.adr.extraerCodigosDisposicionesEspeciales
 import com.oscar.consultareat.ui.theme.AzulClaro
 import com.oscar.consultareat.ui.theme.AzulInstitucional
 import com.oscar.consultareat.ui.theme.FondoGris
@@ -75,6 +83,7 @@ import com.oscar.consultareat.ui.theme.TextoSecundario
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class AdrCalculo1000PuntosViewModel(
     private val repository: AdrRepository
@@ -239,6 +248,50 @@ fun AdrCalculo1000PuntosScreen(
     val repository = remember { AdrRepository(AdrDatabase(context)) }
     val viewModel: AdrCalculo1000PuntosViewModel = viewModel(factory = AdrCalculo1000PuntosViewModelFactory(repository))
 
+    val disposicionesEspecialesRepository = remember {
+        AdrDisposicionesEspecialesRepository(context)
+    }
+    val scope = rememberCoroutineScope()
+    var codigosEspeciales by remember { mutableStateOf<List<String>?>(null) }
+    var disposicionesEspeciales by remember {
+        mutableStateOf<List<AdrDisposicionEspecial>>(emptyList())
+    }
+    var cargandoEspeciales by remember { mutableStateOf(false) }
+    var errorEspeciales by remember { mutableStateOf<String?>(null) }
+    var notasEspeciales by remember { mutableStateOf<List<String>>(emptyList()) }
+
+    val abrirDisposicionesEspeciales: (String) -> Unit = { value ->
+        val codigos = extraerCodigosDisposicionesEspeciales(value)
+        notasEspeciales = codigos
+            .filter { it.original != it.normalizado }
+            .map {
+                "La disposición ${it.original} de la Tabla A del BOE se ha interpretado como ${it.normalizado} conforme al ADR 2025."
+            }
+        codigosEspeciales = codigos.map { it.original }
+        disposicionesEspeciales = emptyList()
+        errorEspeciales = null
+        cargandoEspeciales = true
+        scope.launch {
+            try {
+                val encontradas = withContext(Dispatchers.IO) {
+                    codigos.mapNotNull { disposicionesEspecialesRepository.buscar(it.normalizado) }
+                }
+                disposicionesEspeciales = encontradas
+                val noEncontradas =
+                    codigos.map { it.normalizado }.toSet() - encontradas.map { it.codigo }.toSet()
+                if (noEncontradas.isNotEmpty()) {
+                    errorEspeciales =
+                        "No se han encontrado en el ADR 2025 las disposiciones ${noEncontradas.joinToString()}."
+                }
+            } catch (exception: SQLiteException) {
+                errorEspeciales =
+                    "No se pudieron consultar las disposiciones especiales del ADR 2025: ${exception.message}"
+            } finally {
+                cargandoEspeciales = false
+            }
+        }
+    }
+
     Scaffold(
         modifier = modifier,
         containerColor = FondoGris,
@@ -369,7 +422,8 @@ fun AdrCalculo1000PuntosScreen(
                                     mercancia = mercancia,
                                     onCantidadChange = { viewModel.actualizarCantidad(index, it) },
                                     onUnidadChange = { viewModel.actualizarUnidad(index, it) },
-                                    onEliminar = { viewModel.eliminarMercancia(index) }
+                                    onEliminar = { viewModel.eliminarMercancia(index) },
+                                    onDisposicionesEspecialesClick = abrirDisposicionesEspeciales
                                 )
                             }
 
@@ -443,6 +497,72 @@ fun AdrCalculo1000PuntosScreen(
                     item = item,
                     onConfirmar = viewModel::confirmarCantidad,
                     onCancelar = viewModel::cancelarSeleccion
+                )
+            }
+
+            codigosEspeciales?.let { codigos ->
+                AlertDialog(
+                    onDismissRequest = { codigosEspeciales = null },
+                    title = { Text("Disposiciones especiales (cap. 3.3)") },
+                    text = {
+                        if (cargandoEspeciales) {
+                            CircularProgressIndicator()
+                        } else {
+                            Column(
+                                modifier = Modifier
+                                    .heightIn(max = 440.dp)
+                                    .verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                if (codigos.isEmpty()) {
+                                    Text("No se han encontrado códigos de disposición.")
+                                }
+                                disposicionesEspeciales.forEach { disposicion ->
+                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Text(
+                                            disposicion.codigo,
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = AzulInstitucional,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                        Text(
+                                            disposicion.contenido,
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                        Text(
+                                            "ADR 3.3 · página ${disposicion.paginaInicio}" +
+                                                if (disposicion.paginaInicio == disposicion.paginaFin) {
+                                                    ""
+                                                } else {
+                                                    "–${disposicion.paginaFin}"
+                                                },
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = TextoSecundario
+                                        )
+                                    }
+                                }
+                                notasEspeciales.forEach { nota ->
+                                    Text(
+                                        nota,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = TextoSecundario
+                                    )
+                                }
+                                errorEspeciales?.let { error ->
+                                    Text(
+                                        error,
+                                        color = MaterialTheme.colorScheme.error,
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                }
+                            }
+                        }
+                    },
+                    confirmButton = {
+                        TextButton(onClick = { codigosEspeciales = null }) {
+                            Text("Aceptar")
+                        }
+                    }
                 )
             }
         }
@@ -536,7 +656,8 @@ private fun MercanciaCalculoItem(
     mercancia: AdrMercanciaCalculo,
     onCantidadChange: (Double) -> Unit,
     onUnidadChange: (String) -> Unit,
-    onEliminar: () -> Unit
+    onEliminar: () -> Unit,
+    onDisposicionesEspecialesClick: (String) -> Unit
 ) {
     val item = mercancia.tablaAItem
     val catNum = item.categoriaTransporteNumero
@@ -598,7 +719,12 @@ private fun MercanciaCalculoItem(
             }
 
             if (item.disposicionesEspeciales != null && item.disposicionesEspeciales.isNotBlank()) {
-                Text("Disp. especiales: ${item.disposicionesEspeciales}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                Text(
+                    text = "Disp. especiales: ${item.disposicionesEspeciales}",
+                    style = MaterialTheme.typography.bodySmall.copy(textDecoration = TextDecoration.Underline),
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.clickable { onDisposicionesEspecialesClick(item.disposicionesEspeciales) }
+                )
             }
         }
     }

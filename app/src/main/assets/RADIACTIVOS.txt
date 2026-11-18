@@ -1,0 +1,499 @@
+1.- DEFINICIONES (1.2. del ADR).
+
+En el capítulo 1.2 del ADR tenemos las siguientes definiciones referidas al transporte de material radiactivo:
+
+ Aprobación multilateral,
+	Para transporte de materias radiactivas, se refiere a la aprobación por parte de la autoridad competente del país de origen del diseño o de la expedición, según sea aplicable, y
+por parte de la autoridad competente de cada país a través del cual o del que se transporte la remesa;
+ Aprobación unilateral,
+	Para el transporte de materias radiactivas, se refiere a la aprobación de un diseño que tiene que dar la autoridad competente del país de origen del diseño exclusivamente. Si el país de origen no es una Parte contratante de ADR, la aprobación requerirá una validación por parte de la autoridad competente de la primera Parte contratante de ADR a la que llegue la
+remesa (véase 6.4.22.8);
+ Contenidos radiactivos,
+	Para el transporte de materias radiactivas, se refiere al material radiactivo junto con cualquier sólido, líquido o gas que esté contaminado o activado dentro del embalaje;
+ Índice de seguridad respecto a la criticidad (CSI - Criticality safety index) asignado a un bulto, sobreembalaje o contenedor que contenga materias fisionables,
+
+Para el transporte de materias radiactivas, se refiere al número que se emplea para limitar la acumulación de bultos, sobreembalajes o contenedores que contengan materias fisionables;
+ Índice de transporte (TI)*(IT),
+	Para el transporte de materias radiactivas, se refiere a un número asignado a un bulto, sobreembalaje o contenedor, o a un LSA-I (BAE-I) o SCO-I (OCS-I) sin embalar, que se
+utiliza para controlar la exposición a la radiación;
+
+El acrónimo TI corresponde al término inglés "transport index".
+
+ Nivel de radiación,
+	Para el transporte de materias radiactivas, se refiere a la correspondiente tasa de dosis expresada en milisieverts por hora o microsieverts por hora;
+ Sistema de confinamiento,
+	Para transporte de materias radiactivas, se refiere al conjunto de materias fisionables y componentes del embalaje especificados por el autor del diseño y aprobados por la autoridad competente al objeto de mantener la seguridad con respecto a la criticidad;
+ Sistema de contención”,
+	Para el transporte de materias radiactivas, se refiere al conjunto de componentes del embalaje que, por especificación del diseñador, están destinados a contener el material
+radiactivo durante el transporte;
+ Uso exclusivo,
+	Para transporte de materias radiactivas, se refiere al uso exclusivo, por parte de un solo remitente, de un vehículo o un gran contenedor, respecto al cual todas las operaciones
+iniciales, intermedias y finales de carga y descarga y el envío son realizadas de conformidad con las instrucciones del remitente o del destinatario cuando así lo requiera el ADR;
+	Según el ADR es obligatorio el USO EXCLUSIVO en los siguientes casos:
+		• Materiales BAE-I y OCS-I sin embalar (4.1.9.2.4.)
+		• Materiales BAE-I líquidos en Bultos Industriales Tipo 1 (4.1.9.2.5 y Tabla)
+		• Materiales BAE-II gaseosos y/o líquidos en BI Tipo 2 (4.1.9.2.5 y Tabla)
+		• Materiales BAE-III en BI Tipo 2 (4.1.9.2.5 y Tabla).
+		• Bulto o sobreembalaje con un IT individual mayor de 10 o un ISC mayor de 50 (4.1.9.1.10 y 7.5.11 CV33 (3.4).
+		• Bulto o sobreembalaje con un nivel de radiación en contacto con la superficie externa superior a 2 mSv/h (4.1.9.1.11)
+		• Vehículo cargado o gran contenedor con una suma total de IT que exceda los valores de la Tabla D párrafo 7.5.11. CV33 (3.3 a)
+		• Vehículo cargado o gran contenedor con una suma total de ISC que exceda los valores de la Tabla E párrafo 7.5.11 CV33 (3.3 d)
+		• Bulto Tipo B(U), Tipo B(M) o Tipo C con una Tª en las superficies accesibles mayor de 50 ºC a una Tª ambiente de 38 ºC en ausencia de irradiación solar (6.4.8.3).
+	Los transportes que incluyan alguna de las circunstancias anteriores deberán ajustarse a la definición que establece el ADR para la modalidad de USO EXCLUSIVO.
+	Aquellos transportes que habitualmente se llevan a cabo por un único remitente y todas las operaciones se realizan conforme al remitente o al destinatario sin que se produzca ninguna de las circunstancias identificadas más arriba, no deben calificarse bajo la modalidad de uso exclusivo ni por tanto se verán obligados al cumplimiento de los requisitos adicionales que para dicha modalidad se establecen en el ADR.
+
+2.- DEFINICIONES (2.2.7.1 ADR).
+
+En la Subsección 2.2.7.1 del ADR tenemos las siguientes definiciones referidas al transporte de material radiactivo:
+
+ MATERIAS RADIACTIVAS
+	Por materias radiactivas se entiende cualquier materia que contenga radionucleidos cuyas actividades másicas y total en el envío sobrepasen al mismo tiempo los valores indicados en los apartados del 2.2.7.2.2.1 al 2.2.7.2.2.6 del ADR.
+
+ CONTAMINACIÓN
+	Por contaminación se entiende la presencia, en una superficie, de materias radiactivas en cantidades que sobrepasen:
+		 0,4 bq/cm^2 para los emisores beta y gamma y los emisores alfa de baja toxicidad, o bien
+		 0,04 bq/cm^2 para los demás emisores alfa.
+ CONTAMINACIÓN
+	Por contaminación transitoria se entiende aquella que puede ser eliminada de una superficie en las condiciones normales de transporte.
+
+ CONTAMINACIÓN NO TRANSITORIA.
+	Por contaminación no transitoria, se entiende la contaminación distinta de la transitoria.
+		 A1 y A2
+			Por A1 se entenderá el valor de la actividad de materias radiactivas en forma especial.
+			Por A2 se entenderá el valor de la actividad de materias radiactivas, distintas de las materias radiactivas en forma especial.
+
+ ACTIVIDAD ESPECÍFICA DE UN RADIONUCLEIDO
+
+	Por actividad específica de un radionucleido, se entenderá la actividad por unidad de masa de este radionucleido. Para la actividad específica de una materia se entiende la actividad, por unidad de masa de la materia en la cual los radionucleidos están esencialmente repartidos uniformemente.
+
+ EMISORES ALFA DE BAJA TOXICIDAD.
+	Por emisores alta de baja toxicidad, se entiende:
+			 EL URANIO NATURAL;
+			 URANIO EMPOBRECIDO,
+			 URANIO 235 o URANIO 238;
+			 TORIO 232;
+			 TORIO 228 y TORIO 230
+
+Cuando estén contenidos en minerales o en concentrados físicos o químicos; o los emisores alfa cuyo período sea inferior a diez días.
+
+		 MATERIAS DE BAJA ACTIVIDAD ESPECÍFICA ((LSA)∗ (BAE)).
+
+Por materias de Baja Actividad Específica ((LSA) (BAE)), se entiende las materias radiactivas que por su naturaleza tienen una actividad específica limitada, o las materias radiactivas para las cuales se aplican límites de actividad específica media estimada.
+
+No se tienen en cuenta los materiales exteriores de protección que rodean las materias LSA para determinar la actividad específica media estimada. 
+
+Las siglas "LSA" corresponde al término inglés "LOW SPECIFIC ACTIVITY".
+
+ NUCLEIDO FISIONABLE.
+ 
+Por nucleido fisionable se entiende el U-233, U-235, Pu-239 y Pu-241. 
+
+Por materia fisionable se entenderá toda sustancia que contenga cualquiera de los nucleidos fisionables.
+
+Se excluyen de la definición de materia fisionable los siguientes:
+	a) El uranio natural o el uranio empobrecido no irradiados;
+	b) El uranio natural o el uranio empobrecido que únicamente hayan sido irradiados en reactores térmicos;
+	c) Material con nucleidos fisionables en una cantidad total inferior a 0,25 gr;
+	d) Cualquier combinación de a), b) y/o c).
+
+ POR MATERIA RADIACTIVA DE BAJA DISPERSIÓN
+
+Por materia radiactiva de baja dispersión se entenderá, o bien
+	 Una materia radiactiva sólida o
+	 Una materia radiactiva sólida acondicionada en una cápsula sellada
+
+Que se dispersen poco y que no se encuentren en forma de polvo.
+
+ MATERIA RADIACTIVA EN FORMA ESPECIAL
+
+Por materia radiactiva en forma especial, se entenderá:
+	a) Una materia radiactiva sólida no susceptible de dispersión; o bien
+	b) Una cápsula sellada que contenga una materia radiactiva.
+
+ OBJETO CONTAMINADO EN LA SUPERFICIE ((SCO) (OCS))
+
+Por objeto contaminado en la superficie (SCO) (OCS)), se entiende un objeto sólido que por sí mismo no es radiactivo, pero en cuyas superficies se encuentra repartida una materia radiactiva.
+
+
+1.- BULTOS EXENTOS Y EXCLUIDOS.
+
+La primera pregunta que nos tenemos que hacer es si exento y excluido es lo mismo. 
+
+La respuesta es NO.
+
+Un bulto radiactivo está exento cuando. tanto la actividad de la expedición como la actividad específica, no supera los límites reglamentarios de exención que figura en la tabla 2.2.7.2.2.1.
+
+Sin embargo, están excluidos según lo dispuesto en el 1.7.1.4 del ADR los objetos y materias siguientes:
+a) Material radiactivo que forme parte integral del medio de transporte;
+b) Material radiactivo que se desplace dentro de un establecimiento que esté sujeto a unas normas de seguridad adecuadas en vigor en el establecimiento y cuyo desplazamiento no suponga la utilización de carreteras o vías férreas públicas.
+c) Materias radiactivo implantado o incorporado en una persona o ser vivo para el diagnóstico o tratamiento.
+d) Material radiactivo en o sobre el cuerpo de una persona que se va a trasladar para recibir tratamiento médico porque ha sido objeto de una ingesta accidental o deliberada de material radiactivo o de contaminación.
+e) Material radiactivo en los productos de consumo que hayan recibido aprobación reglamentaria después de su venta al usuario final.
+f) Materiales naturales y minerales que contengan radionucleidos naturales (que pueden haber sido procesados), siempre que la concentración de actividad del material no supere 10 veces los valores especificados en la tabla del 2.2.7.2.2.1 o calculados de acuerdo con los apartados 2.2.7.2.2.2 a) y 2.2.7.2.2.3 a 2.2.7.2.2.6. Para los materiales naturales y los minerales que contengan radionucleidos naturales que no están en equilibrio secular el cálculo de la concentración de actividad se llevará a cabo de conformidad con lo dispuesto en 2.2.7.2.2.4.
+g) Objetos sólidos no radiactivos con materias radiactivas presentes en cualquier superficie en cantidades que no superen el límite establecido en la definición de “contaminación” (2.2.7.1.2 del ADR): 
+	Por contaminación se entiende la presencia, en una superficie, de materias radiactivas en cantidades que sobrepasen 0,4 Bq/cm2 para los emisores beta y gamma y los emisores alfa de baja toxicidad, o bien 0,04 Bq/cm2 para los demás emisores alfa.
+	Por contaminación transitoria se entiende aquella que puede ser eliminada de una superficie en las condiciones normales de transporte.
+	Por contaminación no transitoria, se entiende la contaminación distinta de la transitoria.
+Los tipos de bultos de materias radiactivas afectados por el ADR, son:
+	a) Bultos exceptuados;
+	b) Bultos industriales;
+		i. Bultos industriales del Tipo 1 (BULTO TIPO IP-1);
+		ii. Bultos industriales del Tipo 2 (BULTO TIPO IP-2);
+		iii. Bultos industriales del Tipo 3 (BULTO TIPO IP-3);
+	c) Bultos del Tipo A;
+	d) Bultos del Tipo B(U);
+	e) Bultos del Tipo B(M);
+	f) Bultos del Tipo C.
+
+Bultos Exceptuados.
+
+Estos bultos contienen pequeñas cantidades de materiales radiactivos, por lo que se diseñan para soportar solamente las condiciones rutinarias de transporte.
+
+A los bultos exceptuados se le asignan los números ONU siguientes:
+	Nº ONU 			|Designación oficial de transporte y descripción
+	Bultos exceptuados
+	(1.7.1.5)
+		2908 		MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOS-EMBALAJES VACÍOS.
+		2909		MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOS-ARTÍCULOS MANUFACTURADOS.
+		2910 		MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOSCANTIDADES LIMITADAS DE MATERIALES.
+		2911  		MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOSINSTRUMENTOS o ARTÍCULOS.
+		3507 		HEXAFLUORURO DE URANIO, MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOS, menos de 0,1 kg por bulto, no fisionables o fisionables exceptuados.
+
+Un bulto se puede clasificar como bulto exceptuado si cumple una de las siguientes condiciones:
+	a) Se trate de un bulto vacío que haya contenido material radiactivo;
+		i. Se mantengan en buen estado y firmemente cerrados
+		ii. Que los niveles de contaminación en su interior sean bajos.
+	b) Contenga instrumentos o artículos:
+		i. Que contengan material radiactivo como parte integrante o lo contengan en cantidad limitada (fracciones de A1/A2).
+		ii. La intensidad de radiación a 10 cm de cualquier punto de la superficie exterior del instrumento o artículo sin embalar no sea superior a 0,1 mSv/h.
+	c) Contenga artículos manufacturados con uranio natural, uranio empobrecido o torio natural;
+	d) Contenga material radiactivo que no exceda de los límites de actividad (fracciones de A1/A2); o
+	e) Contenga menos de 0,1 kg de hexafluoruro de uranio que no exceda los límites de actividad (fracciones de A1/A2).
+
+Un bulto que contenga material radiactivo se puede clasificar como exceptuado siempre que el nivel de radiación en cualquier punto de su superficie externa no pase de 5 μSv/h.
+
+Ejemplo: Un bulto con material radiactivo en forma líquida y con una tasa de dosis en superficie de 4 μSv/h; conteniendo 18,5 MBq de Fósforo-32. Diga: núm. ONU y designación oficial del transporte.
+
+El símbolo químico del fósforo es “P”.
+En forma líquida; es decir, va en forma no especial: A2.
+Buscamos el fósforo-32 en la tabla del 2.2.7.2.2.1 del ADR.
+
+Radionucleido(número atómico)		|A1 (TBq) |A2 (TBq)	|Límite de actividadmásica para las materias exentas (Bq/g) |Límite de actividad por envío exento (Bq)
+   
+Fósforo (15)
+P-32 					|5 × 10^-1 |5 × 10^-1 	|1 × 10^3 						    |1 × 10^5
+
+ACTIVIDAD TOTAL DEL BULTO: 18,5 MBq = 18,5 x 10^6 Bq = 18.500.000 Bq
+
+Se supera el límite de actividad por envío exento.
+
+Veamos ahora si se trata de un bulto exceptuado.
+
+El 2.2.7.2.4.1.2 del ADR dice:
+	“Un bulto que contenga material radiactivo se puede clasificar como exceptuado siempre que el nivel de radiación en cualquier punto de su superficie externa no pase de 5 μSv/h”.
+
+El nivel de radiación que nos dan es 4 μsv/h < 5 μsv/h. se cumple con ello lo dispuesto en el 2.2.7.2.4.1.2.
+
+Seguimos comprobando si se trata de un bulto exceptuado.
+
+El 2.2.7.2.4.1.4 del ADR dice:
+	“Las materias radiactivas en forma distinta de las especificadas en 2.2.7.2.4.1.3 y cuya actividad no sobrepase los límites indicados en la columna 4 de la tabla 2.2.7.2.4.1.2, se
+puede clasificar bajo el Nº ONU 2910 MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOS - CANTIDADES LIMITADAS DE MATERIALES a condición de que:…”
+
+Comprobamos si no se superan los límites indicados en la columna 4 de la tabla 2.2.7.2.4.1.2.
+
+Estado físico del contenido (1) |Límites por artículo (2) |Límites por bulto (3)|Materiales Límites por bulto (4)
+   
+Sólidos:
+	forma especial 		|10^-2 A1		  |A1 			|10^-3 A1
+	otras formas 		|10^-2 A2 		  |A2			|10^-3 A2
+Líquidos 			|10^-3 A2 		  |10^-1 A2 		|10^-4 A2
+Gases:
+	tritio 			|2 x 10^-2 A2 		  |2 x 10^-1 A2 	|2 x 10^-2 A2
+	forma especial 		|10^-3 A1 		  |10^-2 A1 		|10^-3 A1
+	otras formas 		|10^-3 A2 		  |10^-2 A2 		|10^-3 A2
+
+El valor de A2 lo obtenemos de la tabla 2.2.7.2.2.1: P-32 = 5 × 10^-1 TBq
+La columna 4 de la tabla 2.2.7.2.4.1.2, nos da el límite por bulto = 10^-4 x A2
+Actividad del bulto (P-32) = 18,5 MBq, que es menor o igual que el Límite por bulto (50MBq) 
+
+El límite de actividad por bulto para el Fósforo-32 se cumple. Por lo que: 
+
+	La radiación en la superficie del bulto es de 4 μSv/h, que es menor que 5 μSv/h, por lo que se cumple con lo dispuesto en el 2.2.7.2.4.1.2 (ADR) para bultos exceptuados.
+	Se cumplen los límites indicados en la columna 4 de la tabla 2.2.7.2.4.1.2 para el bulto indicado; por lo que es un bulto exceptuado
+	El código UN es UN 2910 MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOS -CANTIDADES LIMITADAS DE MATERIALES.
+
+Bultos industriales.
+
+Los bultos industriales se emplean para transportar materiales calificados como de Baja Actividad Específica (BAE (LSA)) u Objetos Contaminados Superficialmente (OCS (SCO)).
+
+Existen tres tipos de bultos industriales:
+	Bulto Industrial Tipo 1 (BI-1 (IP-1)). Se diseñan para soportar sólo las condiciones rutinarias de transporte.
+	Bulto Industrial Tipo 2 (BI-2 (IP-2). Se diseñan para soportar las condiciones normales del transporte.
+	Bulto Industrial Tipo 3 (BI-3 (IP-3)). Se diseñan para soportar las condiciones normales del transporte.
+
+A los bultos industriales se le asignan los números ONU siguientes:
+	
+	Nº ONU Bultos radiactivos de baja actividad específica(2.2.7.2.3.1) 	|Designación oficial de transporte y descripción
+
+			2912 							|MATERIALES RADIACTIVOS, BAJA ACTIVIDAD ESPECÍFICA (LSA-I) (BAE-I), no fisionables o fisionables exceptuados
+			3321 							|MATERIALES RADIACTIVOS, BAJA ACTIVIDAD ESPECÍFICA (LSA-II) (BAE-II)), no fisionables o fisionables exceptuado.
+			3322 							|MATERIALES RADIACTIVOS, BAJA ACTIVIDAD ESPECÍFICA (LSA-III) (BAE-III), no fisionables o fisionables exceptuado.
+			3324 							|MATERIALES RADIACTIVOS, BAJA ACTIVIDAD ESPECÍFICA (LSA-II) (BAE-II)), FISIONABLES.
+			3325 							|MATERIALES RADIACTIVOS, BAJA ACTIVIDAD ESPECÍFICA (LSA-III) (BAE-III)), FISIONABLES.
+
+
+	Nº ONU Objetos contaminados en la superficie (2.2.7.2.3.2)		|Designación oficial de transporte y descripción
+
+			2913 							|MATERIALES RADIACTIVOS, OBJETOS CONTAMINADOS EN LA SUPERFICIE (SCO-I (OCSI) o SCO-II (OCS-II)), no fisionables o fisionables exceptuados
+			3326 							|MATERIALES RADIACTIVOS, OBJETOS CONTAMINADOS EN LA SUPERFICIE (SCO-I (OCSI) o SCO-II (OCS-II)), FISIONABLES.
+
+Las materias LSA (BAE) se dividen en tres grupos:
+	a) LSA-I (BAE-I).
+		i. Minerales de uranio, de torio y concentrados de estos minerales, y otros minerales que contienen radionucleidos naturales,
+		ii. Uranio natural, uranio empobrecido, torio natural o sus componentes o mezclas, que no estén irradiados y se encuentren en estado sólido o líquido;
+		iii. Materias radiactivas para las cuales el valor de A2 es ilimitado. Sólo podrán incluirse las materias fisionables que estén exceptuadas según el 2.2.7.2.3.5 del ADR.
+		iv. Otras materias en la cuales la actividad está repartida en el conjunto de la materia y la actividad específica media estimado no sobrepasa en 30 veces los valores de actividad másica indicados en los apartados del 2.2.7.2.2.1 al 2.2.7.2.2.6 del ADR. Sólo podrán incluirse las materias fisionables que estén exceptuadas según el 2.2.7.2.3.5 del ADR.
+	b) LSA-II (BAE-II).
+		i. Agua con una concentración máxima de tritio de 0,8 TBq/l.
+		ii. Otras materias en las cuales la actividad está repartida en el conjunto de la materia y la actividad específica media estimada no sobrepasa 10^-4x A2/g para los sólidos y los gases y 10^-5 A2/g para los líquidos.
+	c) LSA-III (BAE-III): Solidos (por ejemplo residuos acondicionados o materiales activados), con exclusión de polvos, que cumplan estas tres condiciones:
+		i. Las materias radiactivas están repartidas en todo el sólido o el conjunto de objetos sólidos, o están esencialmente repartidas de modo uniforme en un aglomerante compacto sólido (como el hormigón, el asfalto y la cerámica).
+		ii. Las materias radiactivas son relativamente insolubles, o están incorporadas a una matriz relativamente insoluble, de modo que aun en caso de pérdida del embalaje, la pérdida de materia radiactiva por bulto, por el hecho de la lixiviación, no sobrepasaría 0,1 A2 si el bulto permaneciera en el agua durante siete días; y
+		iii. La actividad específica media estimada del sólido con exclusión del material de blindaje no sobrepasa 2 x 10^-3 A2/g.
+Los objetos contaminados en superficie (SCO (OCS)), se clasifican en dos grupos:
+	a) SCO-I (OCS-I): objeto sólido sobre el cual:
+		i. la contaminación transitoria en la superficie accesible, promediada sobre 300 cm^2 (o sobre el área de la superficie si es inferior a 300 cm^2) no sobrepase 4 Bq/cm^2 para los emisores beta y gama y los emisores alfa de baja toxicidad o bien 0,4 Bq/cm^2 para los demás emisores alfa; y
+		ii. la contaminación no transitoria en la superficie accesible, promediada sobre 300 cm^2 (o sobre el área de la superficie si es inferior a 300 cm^2) no sobrepasa 4 x 10^4 Bq/cm^2 para los emisores beta y gama y los emisores alfa de baja toxicidad o 4 x 10^3 Bq/cm^2 para los demás emisores alfa; y 
+		iii. la contaminación transitoria más la contaminación no transitoria en la superficie inaccesible promediada sobre 300 cm2 (o sobre el área de la superficie si es inferior a 300 cm^2) no sobrepasa 4 x 10^4 Bq/cm^2 para los emisores beta y gama y los emisores alfa de baja toxicidad o 4 x 10^3 Bq/cm2 para los demás emisores alfa.
+	b) SCO-II (OCS-II): objeto sólido sobre el cual la contaminación no transitoria o la contaminación transitoria sobre la superficie sobrepasa los límites aplicables
+especificados para un SCO-I (OCS-I) en el apartado anterior a) y sobre el cual:
+		i. la contaminación transitoria en la superficie accesible, sobre 300 cm^2 (o sobre el área de la superficie si es inferior a 300 cm^2) no sobrepase 400 Bq/cm^2 para los emisores beta y gama y los emisores alfa de baja toxicidad o bien 40 Bq/cm^2 para los demás emisores alfa; y
+		ii. la contaminación no transitoria en la superficie accesible, sobre 300 cm^2 (o sobre el área de la superficie si es inferior a 300 cm^2) no sobrepasa 8 x 10^5 Bq/cm^2 para los emisores beta y gama y los emisores alfa de baja toxicidad o bien 8 x 104 Bq/cm2 para los demás emisores alfa; y
+		iii. la contaminación transitoria más la contaminación no transitoria en la superficie inaccesible, promediada sobre 300 cm^2 (o sobre el área de la superficie si es inferior a 300 cm^2) no sobrepasa 8 x 10^5 Bq/cm2 para los emisores beta y gama y los emisores alfa de baja toxicidad o bien 8 x 10^4 Bq/cm2 para los demás emisores alfa.
+
+La cantidad de materias LSA (BAE) o SCO (OCS) en un solo bulto u objeto o conjunto de objetos, según el caso, deberá limitarse de tal forma que la intensidad de radiación externa a 3 m de la materia, del objeto o del conjunto de objetos no protegidos no sobrepase de 10 mSv/h.
+
+Las materias LSA (BAE) y SCO (OCS), deberán ser embaladas conforme a la tabla siguiente:
+
+Tabla 4.1.9.2.5
+Disposiciones aplicables a los bultos industriales conteniendo materias LSA (BAE) o las SCO
+(OCS).
+Contenido radiactivo 	|Uso exclusivo   	|Uso no exclusivo
+LSA-I (BAE-I)
+	Sólidos1 	|Tipo IP-1 (BI-1) 	|Tipo IP-1 (BI-1)
+	Líquidos 	|Tipo IP-1 (BI-1) 	|Tipo IP-2 (BI-2)
+LSA-II (BAE-II)
+	Sólidos 	|Tipo IP-2 (BI-2) 	|Tipo IP-2 (BI-2)
+	Líquidos y gas 	|Tipo IP-2 (BI-2) 	|Tipo IP-3 (BI-3)
+LSA-III (BAE-III) 	|Tipo IP-2 (BI-2) 	|Tipo IP-3 (BI-3)
+SCO-I (OCS-I)1 		|Tipo IP-1 (BI-1) 	|Tipo IP-1 (BI-1)
+SCO-II (OCS-II) 	|Tipo IP-2 (BI-2) 	|Tipo IP-2 (BI-2)
+(1) En las condiciones descritas en el 4.1.9.2.4, las materias LSA-I (BAE-I) y SCO-I (OCS-I), pueden ser transportadas sin embalar.
+
+Ejemplo: Material a transportar: un bulto conteniendo piezas contaminadas con Co-60 y Cs-137. Toda la contaminación de las piezas es contaminación transitoria, siendo ésta superior a 20 Bq/cm² en la superficie accesible y menor de 10³ Bq/cm² en la superficie inaccesible. La máxima actividad contenida en el bulto es de 73 MBq, el máximo nivel de radiación en contacto con el bulto es de 0,5 mSv/h y el máximo nivel de radiación a un metro del mismo es de 0,03 mSv/h. Diga: núm. ONU y designación oficial del transporte y tipo de bulto en el que debe transportarse.
+
+Veamos en primer lugar si es un bulto exceptuado. La radiación en contacto con el bulto es de:
+	0,5 mSv/h = 0,5 x 10^3 μSv/h = 500 μSv/h ; 500 μSv/h > 5 μSv/h
+
+NO SE PUEDE CALIFICAR COMO BULTO EXCEPTUADO.
+
+Del enunciado se desprende que estamos ante objetos contaminados en superficie.
+
+Primero vamos a determinar si es un SCO-I (OCS-I).
+
+En el caso práctico nos dicen que la contaminación transitoria es superior a 20 Bq/cm^2 en la superficie accesible.
+		20 Bq/cm^2 > 4 Bq/cm^2
+
+No se cumple lo dispuesto en el apartado 2.2.7.2.3.2, a), i).
+
+NO SE PUEDE CLASIFICAR COMO SCO-I (OCS-I).
+
+Veamos si se trata de un SOC-II (OCS-II).
+
+En el caso práctico nos dicen que la contaminación transitoria es superior a 20 Bq/cm^2 en la superficie accesible.
+	20 Bq/cm^2 < 400 Bq/cm^2
+
+Sí se cumple lo dispuesto en el apartado 2.2.7.2.3.2, b), i).
+
+El apartado b) ii) no afecta a nuestro caso, al hablar de contaminación transitoria.
+
+Veamos si se cumple el apartado iii).
+
+En el caso práctico nos dicen que la contaminación transitoria en superficie accesible es inferior a 10^3 Bq/cm^2.
+	10^3 Bq/cm2 < 8 x 105 Bq/cm2
+
+SÍ SE PUEDE CALIFICAR COMO UN SCO-II (OCS-II).
+
+Solución:
+	UN 2913 MATERIALES RADIACIVOS, OBJETOS CONTAMINADOS EN LA SUPERFICIE (SCO-I) o SCO-II (OCS-II), no fisionables o fisionables exceptuados.
+
+Para determinar el tipo de bulto a la tabla del 4.9.1.2.5.
+
+Contenido radiactivo 			|Uso exclusivo 		|Uso no exclusivo
+SCO-II (OCS-II) 			|Tipo IP-2 (BI-2) 	|Tipo IP-2 (BI-2)
+
+Solución:
+		BULTO INDUSTRIAL IP-2 (BI-2).
+
+2.4.- Bultos Tipo A.
+Los bultos Tipo A se emplean para transportar materiales radiactivos con unas actividades relativamente pequeñas.
+Deben soportar las condiciones normales de transporte. Contienen fracciones de A1 y A2 (dependiendo si va en forma especial o no), al no considerar el diseño de estos bultos para
+soportar accidentes.
+
+A los bultos Tipo A se les asignan los números ONU siguientes:
+
+Nº ONU 			|Designación oficial de transporte y descripción
+Bultos del Tipo A
+(2.2.7.2.4.4)
+
+2915 			|MATERIALES RADIACTIVOS, BULTOS DEL TIPO A, no en forma especial, no fisionables o fisionables exceptuados
+3327 			|MATERIALES RADIACTIVOS, BULTOS DEL TIPO A, FISIONABLES, no en forma especial.
+3332 			|MATERIALES RADIACTIVOS, BULTOS DEL TIPO A, EN FORMA ESPECIAL, no fisionables o fisionables exceptuados.
+3333 			|MATERIALES RADIACTIVOS, BULTOS DEL TIPO A, EN FORMA ESPECIAL, FISIONABLES.
+
+Los bultos que contengan materias radiactivas se pueden clasificar como de Tipo A siempre que se cumplan las siguientes condiciones:
+
+Los bultos del Tipo A no deben contener cantidades de actividad superiores a cualquiera de las siguientes:
+a) A1 para las materias radiactivas en forma especial
+b) A2 para las otras materias radiactivas.
+
+Ejemplo: Material a transportar: 12 bultos conteniendo Molibdeno-99 en forma líquida con una actividad máxima unitaria de 90 GBq cada uno de ellos y un nivel de radiación en superficie de 1 mSv/h. Diga: núm. ONU y designación oficial del transporte.
+
+Veamos en primer lugar si es un bulto exceptuado. La radiación en contacto con el bulto es de:
+		1 mSv/h = 1 x 10^3 μSv/h = 1.000 μSv/h ; 1.000 μSv/h > 5 μSv/h
+
+NO SE PUEDE CALIFICAR COMO BULTO EXCEPTUADO.
+
+NO SE CORRESPONDE CON LA DEFINICIÓN DE MATERIALES LSA (BAE) ni SCO (OCS).
+
+Vamos a comprobar si se trata de un bulto Tipo A.
+
+Sabemos que la fuente radiactiva va en forma líquida, por lo tanto es A2.
+
+Busquemos el Molibdeno-99 en la tabla 2.2.7.2.2.1. Recuerda el Molibdeno símbolo químico Mo.
+
+Radionucleido			|A1 		|A2 		|Límite de actividad másica para las materias exentas	|Límite de actividad por envío exento
+(número atómico) 
+				|(TBq) 		|(TBq) 		|(Bq/g) 						|(Bq)
+Molibdeno (42)
+Mo-99 				|1 × 10^0 	|6 × 10^-1 	|1 × 10^2 						|1 × 10^6
+
+La actividad unitaria:
+		90 GBq = 90 x 10^-3 TBq = 9 x 10^+1-3 TBq = 9 x 10^-2 TBq = 0,09 TBq
+La cantidad máxima de actividad no puede ser superior a A2.
+		A2 = 6 x 10^-1 TBq = 0,6 TBq ; 0,09 TBq < 0,6 TBq
+SÍ SE PUEDE CLASIFICAR COMO BULTO TIPO A.
+
+Solución:
+UN 2915 MATERIALES RADIACIVOS, BULTOS DEL TIPO A, no en forma especial, no fisionables o fisionables exceptuados.
+
+2.5.- Bultos Tipo B.
+
+Los bultos Tipo B son utilizados para transportar materiales radiactivos con mayor actividad; es decir, con valores superiores a A1 y A2 (dependiendo si va en forma especial o no). El máximo de actividad se fija en el certificado de aprobación.
+
+Estos bultos deben resistir, además de las condiciones normales de transporte, los efectos de accidentes graves.
+
+Existen dos tipos de Bultos Tipo B:
+• Bultos Tipo B(U). Sólo requieren la aprobación de la autoridad competente del Estado donde se haya diseñado el bulto (aprobación unilateral).
+• Bultos Tipo B(M). Requieren, además, las aprobaciones de las autoridades competentes de todos los Estados por los que ha de circular (aprobación multilateral).
+
+A los bultos Tipo B se les asignan los números ONU siguientes:
+
+Nº ONU 				|Designación oficial de transporte y descripción
+Bultos del Tipo B (U)
+(2.2.7.2.4.6)
+2916 				|MATERIALES RADIACTIVOS, BULTOS DEL TIPO B(U), no fisionables o fisionables exceptuados.
+3328 				|MATERIALES RADIACTIVOS, BULTOS DEL TIPO B(U), FISIONABLES.
+
+Nº ONU 				|Designación oficial de transporte y descripción
+Bultos del Tipo B (M)
+(2.2.7.2.4.6)
+2917 				|MATERIALES RADIACTIVOS, BULTOS DEL TIPO B(M), no fisionables o fisionables exceptuados.
+3329 				|MATERIALES RADIACTIVOS, BULTOS DEL TIPO B(M), FISIONABLES.
+
+Ejemplo: Material a transportar: Una fuente de Cobalto-60 DE 7,4 TBq, encapsulada en forma especial, para ser cargada en un irradiador de muestras.
+
+El bulto de transporte da una tasa de dosis a un metro de 12 μSv/h y en superficie la tasa de dosis medida es de 0,15 mSv/h. Diga: núm. ONU y designación oficial del transporte.
+
+Veamos en primer lugar si es un bulto exceptuado. La radiación en contacto con el bulto es de:
+0,15 mSv/h = 0,15 x 10^3 μSv/h = 150 μSv/h ; 150 μSv/h > 5 μSv/h
+
+NO SE PUEDE CALIFICAR COMO BULTO EXCEPTUADO.
+
+NO SE CORRESPONDE CON LA DEFINICIÓN DE MATERIALES LSA (BAE) ni SCO (OCS).
+
+Vamos a comprobar si se trata de un bulto Tipo A.
+
+Sabemos que la fuente radiactiva va encapsulada en forma especial, por lo tanto es A1.
+
+Busquemos el Cobalto-60 en la tabla 2.2.7.2.2.1. Recuerda el Cobalto símbolo químico Co.
+
+Radionucleido		|A1 		|A2 		|Límite de actividad másica para las materias exentas	|Límite de actividad por envío exento
+(número atómico)
+			|(TBq) 		|(TBq) 		|(Bq/g) 						|(Bq)
+Cobalto (27)
+Co-60 			|4 × 10^-1 	|4 × 10^-1 	|1 × 10^1 						|1 × 10^5
+
+La actividad de la fuente de Cobalto es:
+	7,4 TBq
+La cantidad máxima de actividad no puede ser superior a A1.
+	A1 = 4 x 10^-1 TBq = 0,4 TBq ; 0,4 TBq < 7,4 TBq
+
+NO SE PUEDE CLASIFICAR COMO BULTO TIPO A.
+
+2.2.7.2.4.6.1 del ADR: “Los bultos que no se hayan clasificado dentro del apartado 2.2.7.2.4 (2.2.7.2.4.1 a 2.2.7.2.4.5) se clasificarán de acuerdo con el certificado de aprobación de la autoridad correspondiente al bulto, emitido por el país de origen del diseño”.
+
+Solución:
+ 
+UN 2916 MATERIALES RADIACIVOS, BULTOS DEL TIPO B(U), no fisionables o fisionables exceptuados.
+
+2.6.- Bultos Tipo C.
+
+Se utilizan para el transporte por vía aérea. Esencialmente son Bultos Tipo B, pero diseñados para el transporte por vía aérea.
+
+El diseño del embalaje es similar a la del Tipo B, pero las condiciones de ensayo para accidentes son más exigentes. El diseño precisa de aprobación previa.
+
+El contenido del bulto será el que se especifique en el certificado de aprobación y no contendrán actividades superiores a las siguientes (disposición especial 337, capítulo 3.3
+ADR):
+
+a) Para materiales radiactivos de baja dispersión: según lo autorizado para el diseño del bulto de acuerdo con las especificaciones del certificado de aprobación.
+b) Para materiales radiactivos en forma especial: 3000 A1 o 100.000 A2, según la que sea menor.
+c) Para todos los restantes materiales radiactivos: 3000 A2.
+
+A los bultos Tipo C se les asignan los números ONU siguientes:
+Nº ONU 				|Designación oficial de transporte y descripción
+Bultos del Tipo C
+(2.2.7.2.4.6)
+3323 				|MATERIALES RADIACTIVOS, BULTOS DEL TIPO C, no fisionables o fisionables exceptuados.
+3330 				|MATERIALES RADIACTIVOS, BULTOS DEL TIPO C, FISIONABLES.
+
+2.7.- Bultos Fisionables.
+
+Son aquellos bultos que portan un material capaz de producir una reacción nuclear en cadena (criticidad).
+
+El objetivo primordial en el diseño de estos bultos es evitar la criticidad, además de las que le vengan impuestas por el tipo de bulto de que se trate (Bulto Industrial, Tipo A, Tipo B
+o Tipo C). No se permite el transporte de material fisionable en bultos exceptuados.
+
+Se requiere que una autoridad competente apruebe el bulto.
+
+Las materias fisionables y los bultos que contengan materias fisionables se clasificarán en el epígrafe correspondiente como "FISIONABLE" de conformidad con la Tabla 2.2.7.2.1.1
+del ADR, a menos que estén exceptuados en virtud de cualquiera de las disposiciones de los subapartados a) a f) del párrafo 2.2.7.2.3.5 y se transporten de acuerdo con los requisitos de
+7.5.11 CV33 (4.3).
+
+Este tipo de bultos se utilizan para el transporte de óxido de uranio enriquecido (combustible nuclear), los elementos sin irradiar hasta las centrales nucleares y desde las centrales nucleares una vez irradiados, en su transporte hasta las instalaciones de reprocesado o de almacenamiento definitivo.
+
+2.8.- Bultos con Hexafluoruro de Uranio.
+
+El hexafluoruro de uranio es una sustancia que reacciona con el agua, pudiendo formar un compuesto muy tóxico y corrosivo.
+
+Consecuencia de ello es que la reglamentación sobre el transporte de mercancías peligrosas establece requisitos adicionales a los derivados de su característica radiactiva.
+
+Se debe transportar en embalajes que cumplan, independientemente del tipo de bulto, las condiciones rutinarias de transporte, los ensayos en condiciones normales y los ensayos de condiciones de accidente.
+
+Se requiere que una autoridad competente apruebe el bulto.
+
+Solo se asignará el hexafluoruro de uranio a los números ONU:
+a) Núm. ONU: UN 2977 MATERIALES RADIACTIVOS, HEXAFLUORURO DE URANIO, FISIONABLE.
+b) Núm. ONU: UN 2978 MATERIALES RADIACTIVOS, HEXAFLUORURO DE URANIO, no fisionable o fisionable exceptuado; o
+c) Núm. ONU: UN 3507 HEXAFLUORURO DE URANIO, MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOS, menos de 0,1 kg por bulto, no fisionable o fisionable exceptuado.

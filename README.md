@@ -16,10 +16,12 @@ La aplicación consulta los datos públicos del REAT publicados por el Ministeri
 - **Historial local** de consultas (hasta 20 registros, 30 días de retención, con detección de duplicados).
 - **Consulta ADR 2025**: búsqueda de mercancías por N.º ONU o nombre (Tablas A y B), placa naranja conforme a ADR 5.3.2 y etiquetas de peligro de las clases 1 a 9; consulta las descripciones del número de peligro, las instrucciones de embalaje ADR 4.1 y las disposiciones de explotación ADR 8.5 pulsando sus códigos.
 - **Regla de los 1000 puntos (ADR 1.1.3.6)**: cálculo de exenciones con selección de grupo de embalaje, cantidades en litros o kilogramos y desglose por categoría de transporte.
-- **Baremo sancionador** local, versión 7.3, con 1.066 infracciones, filtros por índice y gravedad, búsqueda textual y detalle normativo.
+- **Radiactivos - Clase 7**: clasificación de bultos (excluido, exento, exceptuado y regulado), cálculo de categoría, TI y CSI/ISC, etiquetas 7A/7B/7C/7E, placa 7D y paneles naranja del vehículo, con base local de radionúclidos del ADR 2025.
+- **Baremo sancionador** local, versión 7.4, con 1.071 infracciones, filtros por índice y gravedad, búsqueda textual y detalle normativo.
 - **Inspección de Transporte Escolar**: consulta de autobuses por matrícula, importación de datos del REAT, cálculo de antigüedad al 1 de septiembre y guía rápida del Real Decreto 443/2001.
 - **Inspección interna** con lectura del DNIe por NFC.
 - **Coeficiente Característico**: detección de indicios de manipulación del tacógrafo mediante los métodos A (W constante) y B (cambio de neumáticos), a partir de Wa/La de activación y Wp/Lp del último calibrado periódico.
+- **Restricciones de circulación**: mapa osmdroid, geolocalización, alertas a menos de 2 km, ZBE con horarios y etiquetas ambientales, y datos DATEX II de DGT, SCT y DT-GV con caché de 10 minutos.
 - **Acerca de** con información legal, referencias normativas y enlaces a las fuentes de datos.
 
 ## Tecnologías
@@ -27,7 +29,7 @@ La aplicación consulta los datos públicos del REAT publicados por el Ministeri
 | Capa | Tecnología |
 | --- | --- |
 | UI | Jetpack Compose (Material 3), Navigation Compose, StateFlow |
-| Datos | OkHttp, jsoup (parseo HTML), DataStore Preferences (historial), SQLite local (baremo sancionador) |
+| Datos | OkHttp, jsoup (parseo HTML), DataStore Preferences (historial), SQLite local (baremo, restricciones y ZBE), DATEX II (XmlPullParser) |
 | Arquitectura | MVVM (ViewModel + StateFlow + Repository) |
 | Lenguaje | Kotlin (minSdk 31, target/compile SDK 37) |
 | Tests | JUnit (unit tests del parser y del mapper NAP) |
@@ -85,6 +87,9 @@ app/src/main/java/com/oscar/consultareat/
 │   ├── cache/        # Historial local (DataStore)
 │   ├── client/       # Cliente del flujo web del REAT (OkHttp)
 │   ├── datasource/   # Orígenes de datos de inspección interna
+│   ├── geo/          # Distancias, polígonos y resolución de provincia
+│   ├── location/     # Ubicación con LocationManager
+│   ├── restricciones/ # DB propia, ZBE, DATEX, evaluador y loader
 │   ├── pdf/          # Generación de documentos PDF
 │   ├── print/        # Impresión Bluetooth (Zebra)
 │   ├── repository/   # Almacenamiento de impresoras
@@ -95,9 +100,11 @@ app/src/main/java/com/oscar/consultareat/
 │   ├── consulta/     # Formulario de consulta + WebView de CAPTCHA
 │   ├── resultado/    # Resultados en tarjetas con estado
 │   ├── historial/    # Historial de consultas
+│   ├── restricciones/ # Mapa, alertas y listado por provincia
 │   ├── coeficiente/  # Coeficiente característico e indicios de manipulación
 │   ├── baremo/       # Consulta local del baremo sancionador
 │   ├── adr/          # Consulta ONU, panel naranja y 1000 puntos
+│   ├── radiactivos/  # Clasificación y señalización de clase 7
 │   ├── inspeccion/    # Inspección escolar (RD 443/2001) e interna (DNIe NFC)
 │   ├── acercade/     # Información legal y fuentes
 │   ├── theme/        # Tema y paleta de colores
@@ -108,7 +115,7 @@ app/src/main/java/com/oscar/consultareat/
 └── ConsultaREATApplication.kt
 ```
 
-Las bases de datos `BasermoSancionador.db` y `adr_2025.db` se incluyen en `app/src/main/assets/` y se copian al almacenamiento privado de la aplicación en el primer acceso. La base ADR se regenera con `create_adr_db.py`.
+Las bases de datos `BasermoSancionador.db`, `adr_2025.db`, `adr_radionucleidos_2025_v2.db`, `adr_disposiciones_especiales_2025.db`, `zbe.db` y `restricciones_circulacion.db` se incluyen en `app/src/main/assets/` y se copian al almacenamiento privado de la aplicación en el primer acceso. Las bases ADR se regeneran con los scripts `create_adr_*.py`; `zbe.db` se regenera con `create_zbe_db.py`; la base propia de restricciones se regenera con `create_restricciones_circulacion_db.py` a partir de los SQL de `database/restricciones_dgt_2026/`.
 
 ## Documentación técnica
 
@@ -116,6 +123,8 @@ Las bases de datos `BasermoSancionador.db` y `adr_2025.db` se incluyen en `app/s
 - [API y fuentes](docs/API_FUENTES.md): detalle del flujo web del REAT y de la API NAP.
 - [Inspección de transporte escolar](docs/INSPECCION_TRANSPORTE_ESCOLAR.md): flujo, cálculo de antigüedad, checklist y correspondencias sancionadoras.
 - [Módulo ADR 2025](docs/ADR_CONSULTA.md): fuentes de estudio, base de datos, panel naranja, etiquetas y regla de los 1000 puntos.
+- [Restricciones de circulación](docs/RESTRICCIONES_CIRCULACION.md): fuentes DATEX, ZBE, esquemas SQLite, evaluación y limitaciones.
+- [Radiactivos - Clase 7](docs/RADIACTIVOS_CLASE_7.md): flujo, reglas de clasificación, señalización y pintado de datos en las etiquetas.
 - [Historial de cambios](CHANGELOG.md).
 - [Coeficiente Característico](docs/COEFICIENTE_CARACTERISTICO.md): métodos A y B, umbral del 4 %, comprobaciones recomendadas y tests.
 

@@ -57,6 +57,21 @@ private val FUENTES = listOf(
         "https://nap.transportes.gob.es"
     ),
     Triple(
+        "DATEX II - DGT y administraciones de tráfico",
+        "nap.dgt.es",
+        "https://nap.dgt.es"
+    ),
+    Triple(
+        "OpenStreetMap - Datos del mapa",
+        "openstreetmap.org/copyright",
+        "https://www.openstreetmap.org/copyright"
+    ),
+    Triple(
+        "osmdroid - Librería de mapas",
+        "github.com/osmdroid/osmdroid",
+        "https://github.com/osmdroid/osmdroid"
+    ),
+    Triple(
         "datos.gob.es - Catálogo de datos abiertos",
         "datos.gob.es",
         "https://datos.gob.es"

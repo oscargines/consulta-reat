@@ -94,6 +94,42 @@ Reglas implementadas (manual de inspección MMPP, págs. 11-13):
 
 Si el total supera 1000 la carga queda fuera de la exención y se aplican todas las disposiciones del ADR.
 
+## Radiactivos - Clase 7
+
+Pantalla: `ui/radiactivos/RadiactivosScreen.kt`.
+
+Flujo: seleccionar un código ONU de clase 7, completar los datos del bulto (radionúclido, actividad, estado físico, forma, dosis, TI, fisión, uso exclusivo y LSA/SCO cuando proceda) y añadir el bulto a la remesa. La pantalla calcula la categoría, las etiquetas del bulto y las placas y paneles del vehículo.
+
+### Base de radionúclidos
+
+- Fichero: `app/src/main/assets/adr_radionucleidos_2025_v2.db` (SQLite).
+- Generador: `create_adr_radionucleidos_db.py`. Usa `pdfplumber` y extrae la tabla 2.2.7.2.2.1 del ADR 2025 (páginas PDF 240-249).
+- Contiene 390 filas de radionúclidos (incluidas variantes de período, absorción pulmonar y formas naturales), A1/A2 en TBq, límite másico para materias exentas y límite por envío exento.
+- Los valores `Ilimitada` se guardan con los flags `a1_ilimitado` y `a2_ilimitado`.
+- Correcciones de extracción: signos menos perdidos en `Eu-150`, `N-13`, `Np-237` y `Ta-178`; unión de palabras en variantes; duplicados de `Tb-158` y `Tb-160`.
+
+### Reglas implementadas
+
+- Exclusión del ADR 1.7.1.4 y exención por actividad total y actividad específica.
+- Bultos exceptuados 2908, 2909, 2910, 2911 y 3507, con dosis en superficie ≤ 5 µSv/h y límites de la tabla 2.2.7.2.4.1.2.
+- Bultos industriales IP-1/IP-2/IP-3 según LSA/BAE y SCO/OCS y la tabla 4.1.9.2.5.
+- Bultos Tipo A, Tipo B(U), Tipo B(M), Tipo C, UF6 y arreglos especiales.
+- TI a partir de la dosis a 1 m (redondeo al primer decimal superior) y categorías I-BLANCA, II-AMARILLA y III-AMARILLA.
+- Uso exclusivo por TI > 10, CSI/ISC > 50, dosis en superficie > 2 mSv/h o suma de la remesa > 50.
+- Etiquetas 7A, 7B, 7C, 7E, 6.1 y 8; placa 7D en ambos lados y trasera; paneles naranja delantero y trasero; paneles laterales con `70/ONU` en uso exclusivo con un solo número ONU.
+- Los bultos exceptuados no llevan etiquetas 7A/7B/7C ni placas 7D. Si el vehículo solo transporta bultos exceptuados, no lleva paneles naranja.
+- El UN 3507 se muestra con la salvedad de la disposición especial 369: se clasifica como clase 6.1 con peligros subsidiarios de radiactividad y corrosividad y no lleva etiqueta de clase 7.
+- Si falta la dosis o el TI, o el bulto no es transportable, se muestran las etiquetas 7A/7B/7C con guiones como referencia y un aviso en pantalla.
+
+El detalle del flujo, las reglas y el pintado de datos sobre las etiquetas está en [Radiactivos - Clase 7](RADIACTIVOS_CLASE_7.md).
+
+### Regenerar la base
+
+```bash
+pip install pdfplumber
+python create_adr_radionucleidos_db.py
+```
+
 ## Referencias legales
 
 - [ADR 2025 (UNECE)](https://unece.org/transport/dangerous-goods/adr-2025-vol-i-and-ii)

@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<payload xsi:type="conz:ControlledZoneTablePublication" xmlns:com="http://levelC/schema/3/common" xmlns:par="http://levelC/schema/3/parking" xmlns:loc="http://levelC/schema/3/locationReferencing" xmlns:ns5="http://levelC/schema/3/commonExtension" xmlns:tra="http://levelC/schema/3/trafficRegulation" xmlns:locex="http://levelC/schema/3/locationExtension" xmlns:conz="http://levelC/schema/3/controlledZone" xmlns:d2="http://levelC/schema/3/d2Payload" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <com:publicationTime>2025-09-22T10:37:16.754Z</com:publicationTime>
+    <com:publicationCreator>
+        <com:country>ES</com:country>
+        <com:nationalIdentifier>DGT</com:nationalIdentifier>
+    </com:publicationCreator>
+    <conz:controlledZoneTable>
+        <conz:controlledZone id="30016_Cartagena ensanche">
+            <conz:name>
+                <com:values>
+                    <com:value lang="ES">Cartagena ensanche</com:value>
+                </com:values>
+            </conz:name>
+            <conz:controlledZoneDescription>
+                <com:values>
+                    <com:value lang="ES">Condiciones Cartagena Ensanche</com:value>
+                </com:values>
+            </conz:controlledZoneDescription>
+            <conz:controlledZoneRecordVersionTime>2025-07-10T11:14:43.762Z</conz:controlledZoneRecordVersionTime>
+            <conz:urlForFurtherInformation>https://www.cartagena.es/gestion/documentos/acuerdosynormativas/65196.pdf</conz:urlForFurtherInformation>
+            <conz:status>active</conz:status>
+            <conz:trafficRegulationOrder>
+                <tra:trafficRegulation>
+                    <tra:typeOfRegulation xsi:type="tra:AccessRestriction">
+                        <tra:accessRestrictionType>noEntry</tra:accessRestrictionType>
+                    </tra:typeOfRegulation>
+                    <tra:condition xsi:type="tra:ConditionSet">
+                        <tra:operator>and</tra:operator>
+                        <tra:conditions xsi:type="tra:LocationCondition">
+                            <tra:implementedLocation xsi:type="loc:LocationGroupByList">
+                                <loc:locationContainedInGroup xsi:type="loc:AreaLocation">
+                                    <loc:openlrAreaLocationReference xsi:type="loc:OpenlrPolygonLocationReference">
+                                        <loc:openlrPolygonCorners>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.606728</loc:latitude>
+                                                <loc:longitude>-0.9899215</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.607143</loc:latitude>
+                                                <loc:longitude>-0.98141086</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.608818</loc:latitude>
+                                                <loc:longitude>-0.98149633</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.61008</loc:latitude>
+                                                <loc:longitude>-0.9839995</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.60985</loc:latitude>
+                                                <loc:longitude>-0.9913357</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.609383</loc:latitude>
+                                                <loc:longitude>-0.9925679</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.60688</loc:latitude>
+                                                <loc:longitude>-0.99139977</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.6067</loc:latitude>
+                                                <loc:longitude>-0.9905885</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.606728</loc:latitude>
+                                                <loc:longitude>-0.9899215</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                        </loc:openlrPolygonCorners>
+                                    </loc:openlrAreaLocationReference>
+                                </loc:locationContainedInGroup>
+                            </tra:implementedLocation>
+                        </tra:conditions>
+                        <tra:conditions xsi:type="tra:ConditionSet">
+                            <tra:negate>true</tra:negate>
+                            <tra:operator>or</tra:operator>
+                            <tra:conditions xsi:type="conz:NonCodableCondition">
+                                <tra:active>true</tra:active>
+                                <conz:condition>
+                                    <com:values>
+                                        <com:value lang="ES">0</com:value>
+                                    </com:values>
+                                </conz:condition>
+                                <conz:type>stickerCondition</conz:type>
+                            </tra:conditions>
+                        </tra:conditions>
+                        <tra:conditions xsi:type="tra:ValidityCondition">
+                            <tra:implementedValidity>
+                                <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+                                <com:validityTimeSpecification>
+                                    <com:overallStartTime>2025-10-01T00:00:00.000+02:00</com:overallStartTime>
+                                    <com:validPeriod>
+                                        <com:periodName>
+                                            <com:values>
+                                                <com:value lang="ES">L</com:value>
+                                            </com:values>
+                                        </com:periodName>
+                                        <com:recurringTimePeriodOfDay>
+                                            <com:startTimeOfPeriod>00:00:00Z</com:startTimeOfPeriod>
+                                            <com:endTimeOfPeriod>23:59:59Z</com:endTimeOfPeriod>
+                                        </com:recurringTimePeriodOfDay>
+                                    </com:validPeriod>
+                                    <com:validPeriod>
+                                        <com:periodName>
+                                            <com:values>
+                                                <com:value lang="ES">F</com:value>
+                                            </com:values>
+                                        </com:periodName>
+                                        <com:recurringTimePeriodOfDay>
+                                            <com:startTimeOfPeriod>00:00:00Z</com:startTimeOfPeriod>
+                                            <com:endTimeOfPeriod>23:59:59Z</com:endTimeOfPeriod>
+                                        </com:recurringTimePeriodOfDay>
+                                        <com:recurringSpecialDay>
+                                            <com:intersectWithApplicableDays>false</com:intersectWithApplicableDays>
+                                            <com:specialDayType>publicHoliday</com:specialDayType>
+                                        </com:recurringSpecialDay>
+                                    </com:validPeriod>
+                                </com:validityTimeSpecification>
+                            </tra:implementedValidity>
+                        </tra:conditions>
+                    </tra:condition>
+                </tra:trafficRegulation>
+            </conz:trafficRegulationOrder>
+        </conz:controlledZone>
+    </conz:controlledZoneTable>
+    <conz:controlledZoneTable>
+        <conz:controlledZone id="30016_Cartagena centro">
+            <conz:name>
+                <com:values>
+                    <com:value lang="ES">Cartagena centro</com:value>
+                </com:values>
+            </conz:name>
+            <conz:controlledZoneDescription>
+                <com:values>
+                    <com:value lang="ES">Condiciones Cartagena Centro</com:value>
+                </com:values>
+            </conz:controlledZoneDescription>
+            <conz:controlledZoneRecordVersionTime>2025-07-10T10:51:31.468Z</conz:controlledZoneRecordVersionTime>
+            <conz:urlForFurtherInformation>https://www.cartagena.es/gestion/documentos/acuerdosynormativas/65196.pdf</conz:urlForFurtherInformation>
+            <conz:status>active</conz:status>
+            <conz:trafficRegulationOrder>
+                <tra:trafficRegulation>
+                    <tra:typeOfRegulation xsi:type="tra:AccessRestriction">
+                        <tra:accessRestrictionType>noEntry</tra:accessRestrictionType>
+                    </tra:typeOfRegulation>
+                    <tra:condition xsi:type="tra:ConditionSet">
+                        <tra:operator>and</tra:operator>
+                        <tra:conditions xsi:type="tra:LocationCondition">
+                            <tra:implementedLocation xsi:type="loc:LocationGroupByList">
+                                <loc:locationContainedInGroup xsi:type="loc:AreaLocation">
+                                    <loc:openlrAreaLocationReference xsi:type="loc:OpenlrPolygonLocationReference">
+                                        <loc:openlrPolygonCorners>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.59921</loc:latitude>
+                                                <loc:longitude>-0.97969717</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.599213</loc:latitude>
+                                                <loc:longitude>-0.97967976</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.599533</loc:latitude>
+                                                <loc:longitude>-0.9780852</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.599857</loc:latitude>
+                                                <loc:longitude>-0.9778498</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.602177</loc:latitude>
+                                                <loc:longitude>-0.9781465</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.602615</loc:latitude>
+                                                <loc:longitude>-0.9777566</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.60305</loc:latitude>
+                                                <loc:longitude>-0.97801626</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.603878</loc:latitude>
+                                                <loc:longitude>-0.97860193</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.603394</loc:latitude>
+                                                <loc:longitude>-0.9798372</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.603943</loc:latitude>
+                                                <loc:longitude>-0.9804419</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.60547</loc:latitude>
+                                                <loc:longitude>-0.98098415</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.606186</loc:latitude>
+                                                <loc:longitude>-0.9813951</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.606945</loc:latitude>
+                                                <loc:longitude>-0.98140806</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.60653</loc:latitude>
+                                                <loc:longitude>-0.99054486</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.60576</loc:latitude>
+                                                <loc:longitude>-0.9909077</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.60552</loc:latitude>
+                                                <loc:longitude>-0.990803</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.605045</loc:latitude>
+                                                <loc:longitude>-0.99248767</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.6046</loc:latitude>
+                                                <loc:longitude>-0.99234885</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.602512</loc:latitude>
+                                                <loc:longitude>-0.98907393</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.599205</loc:latitude>
+                                                <loc:longitude>-0.9881326</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.59887</loc:latitude>
+                                                <loc:longitude>-0.9868285</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.597908</loc:latitude>
+                                                <loc:longitude>-0.9866409</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.598198</loc:latitude>
+                                                <loc:longitude>-0.97971153</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>37.59921</loc:latitude>
+                                                <loc:longitude>-0.97969717</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                        </loc:openlrPolygonCorners>
+                                    </loc:openlrAreaLocationReference>
+                                </loc:locationContainedInGroup>
+                            </tra:implementedLocation>
+                        </tra:conditions>
+                        <tra:conditions xsi:type="tra:ConditionSet">
+                            <tra:negate>true</tra:negate>
+                            <tra:operator>or</tra:operator>
+                            <tra:conditions xsi:type="conz:NonCodableCondition">
+                                <tra:active>true</tra:active>
+                                <conz:condition>
+                                    <com:values>
+                                        <com:value lang="ES">0</com:value>
+                                    </com:values>
+                                </conz:condition>
+                                <conz:type>stickerCondition</conz:type>
+                            </tra:conditions>
+                            <tra:conditions xsi:type="conz:NonCodableCondition">
+                                <tra:active>true</tra:active>
+                                <conz:condition>
+                                    <com:values>
+                                        <com:value lang="ES">ECO</com:value>
+                                    </com:values>
+                                </conz:condition>
+                                <conz:type>stickerCondition</conz:type>
+                            </tra:conditions>
+                            <tra:conditions xsi:type="conz:NonCodableCondition">
+                                <tra:active>true</tra:active>
+                                <conz:condition>
+                                    <com:values>
+                                        <com:value lang="ES">C</com:value>
+                                    </com:values>
+                                </conz:condition>
+                                <conz:type>stickerCondition</conz:type>
+                            </tra:conditions>
+                            <tra:conditions xsi:type="conz:NonCodableCondition">
+                                <tra:active>true</tra:active>
+                                <conz:condition>
+                                    <com:values>
+                                        <com:value lang="ES">B</com:value>
+                                    </com:values>
+                                </conz:condition>
+                                <conz:type>stickerCondition</conz:type>
+                            </tra:conditions>
+                            <tra:conditions xsi:type="conz:NonCodableCondition">
+                                <tra:active>true</tra:active>
+                                <conz:condition>
+                                    <com:values>
+                                        <com:value lang="ES">Sin distintivo</com:value>
+                                    </com:values>
+                                </conz:condition>
+                                <conz:type>stickerCondition</conz:type>
+                            </tra:conditions>
+                        </tra:conditions>
+                        <tra:conditions xsi:type="tra:ValidityCondition">
+                            <tra:implementedValidity>
+                                <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+                                <com:validityTimeSpecification>
+                                    <com:overallStartTime>2025-10-01T00:00:00.000+02:00</com:overallStartTime>
+                                    <com:validPeriod>
+                                        <com:periodName>
+                                            <com:values>
+                                                <com:value lang="ES">L</com:value>
+                                            </com:values>
+                                        </com:periodName>
+                                        <com:recurringTimePeriodOfDay>
+                                            <com:startTimeOfPeriod>00:00:00Z</com:startTimeOfPeriod>
+                                            <com:endTimeOfPeriod>23:59:59Z</com:endTimeOfPeriod>
+                                        </com:recurringTimePeriodOfDay>
+                                    </com:validPeriod>
+                                    <com:validPeriod>
+                                        <com:periodName>
+                                            <com:values>
+                                                <com:value lang="ES">F</com:value>
+                                            </com:values>
+                                        </com:periodName>
+                                        <com:recurringTimePeriodOfDay>
+                                            <com:startTimeOfPeriod>00:00:00Z</com:startTimeOfPeriod>
+                                            <com:endTimeOfPeriod>23:59:59Z</com:endTimeOfPeriod>
+                                        </com:recurringTimePeriodOfDay>
+                                        <com:recurringSpecialDay>
+                                            <com:intersectWithApplicableDays>false</com:intersectWithApplicableDays>
+                                            <com:specialDayType>publicHoliday</com:specialDayType>
+                                        </com:recurringSpecialDay>
+                                    </com:validPeriod>
+                                </com:validityTimeSpecification>
+                            </tra:implementedValidity>
+                        </tra:conditions>
+                    </tra:condition>
+                </tra:trafficRegulation>
+            </conz:trafficRegulationOrder>
+        </conz:controlledZone>
+    </conz:controlledZoneTable>
+</payload>

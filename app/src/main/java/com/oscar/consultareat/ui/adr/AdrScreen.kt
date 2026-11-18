@@ -46,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.oscar.consultareat.R
+import com.oscar.consultareat.ui.radiactivos.IconoRadiactivo
 import com.oscar.consultareat.ui.theme.AzulClaro
 import com.oscar.consultareat.ui.theme.AzulInstitucional
 import com.oscar.consultareat.ui.theme.FondoGris
@@ -57,6 +58,7 @@ fun AdrScreen(
     onBack: () -> Unit,
     onConsultaOnuClick: () -> Unit,
     onCalculo1000PuntosClick: () -> Unit,
+    onRadiactivosClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -117,6 +119,13 @@ fun AdrScreen(
                             subtitulo = "Calcula exenciones al transporte de mercancías peligrosas",
                             icono = Icons.Filled.Calculate,
                             onClick = onCalculo1000PuntosClick
+                        )
+
+                        OpcionAdrCard(
+                            titulo = "Radiactivos - Clase 7",
+                            subtitulo = "Clasificación, etiquetas y placas de bultos y vehículos",
+                            icono = IconoRadiactivo,
+                            onClick = onRadiactivosClick
                         )
                     }
                 }

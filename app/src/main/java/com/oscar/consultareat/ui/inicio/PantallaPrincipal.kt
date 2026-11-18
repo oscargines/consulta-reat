@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.Article
 import androidx.compose.material.icons.filled.DirectionsBus
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Card
@@ -56,6 +57,7 @@ import com.oscar.consultareat.ui.theme.TextoSecundario
 fun PantallaPrincipal(
     onConsultas: () -> Unit,
     onHistorial: () -> Unit,
+    onRestricciones: () -> Unit,
     onExcepciones: () -> Unit,
     onInspeccionTransEscolar: () -> Unit,
     onAdr: () -> Unit,
@@ -122,6 +124,12 @@ fun PantallaPrincipal(
             subtitulo = "Consulta tus búsquedas anteriores",
             icono = Icons.Filled.History,
             onClick = onHistorial
+        )
+        TarjetaAcceso(
+            titulo = "Restricciones de circulación",
+            subtitulo = "Consulta cortes, obras, límites y zonas de bajas emisiones",
+            icono = Icons.Filled.Map,
+            onClick = onRestricciones
         )
         TarjetaAcceso(
             titulo = "Consulta excepciones",

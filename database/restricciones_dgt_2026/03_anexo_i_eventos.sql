@@ -1,0 +1,27 @@
+INSERT INTO restricciones (tipo_id, carretera, pk_inicio, poblacion_inicio, pk_final, poblacion_final, duracion, sentido, periodo_o_fecha, observaciones) VALUES
+-- Apartado 2º: Fechas genéricas nacionales para subapartados a)
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 viernes a 15:00 sábado', 'Ambos sentidos', '2026-03-27 al 2026-03-28', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00-24:00', 'Ambos sentidos', '2026-03-29', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 miércoles a 24:00 lunes', 'Ambos sentidos', '2026-04-01 al 2026-04-06', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 jueves a 15:00 viernes', 'Ambos sentidos', '2026-04-30 al 2026-05-01', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00-24:00', 'Ambos sentidos', '2026-05-03', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 viernes a 15:00 sábado', 'Ambos sentidos', '2026-07-03 al 2026-07-04', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 viernes a 24:00 domingo', 'Ambos sentidos', '2026-07-31 al 2026-08-02', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 viernes a 24:00 domingo', 'Ambos sentidos', '2026-08-14 al 2026-08-16', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 viernes a 15:00 sábado', 'Ambos sentidos', '2026-08-28 al 2026-08-29', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 domingo a 24:00 lunes', 'Ambos sentidos', '2026-08-30 al 2026-08-31', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 viernes a 15:00 sábado', 'Ambos sentidos', '2026-10-09 al 2026-10-10', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '00:00-24:00', 'Ambos sentidos', '2026-10-12', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 viernes a 15:00 sábado', 'Ambos sentidos', '2026-10-30 al 2026-10-31', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '00:00 domingo a 24:00 lunes', 'Ambos sentidos', '2026-11-01 al 2026-11-02', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 viernes a 15:00 sábado', 'Ambos sentidos', '2026-12-04 al 2026-12-05', 'Fechas genéricas Anexo I Apartado 2º'),
+(1, 'TODAS (Subapartado a)', NULL, 'Ámbito Nacional (excepto Ceuta y Melilla)', NULL, NULL, '15:00 domingo a 24:00 martes', 'Ambos sentidos', '2026-12-06 al 2026-12-08', 'Fechas genéricas Anexo I Apartado 2º'),
+-- Ejemplos de carreteras permanentes en Anexo I (Todo el año)
+(1, 'A-7, AP-7, MA-20', NULL, 'Provincia de Málaga', NULL, NULL, '00:00-24:00', 'Ambos sentidos', 'Todos los días del año', 'Pruebas deportivas restringidas'),
+(1, 'AP-4, A-49, A-66, A-8083, SE-40, SE-31', NULL, 'Provincia de Sevilla', NULL, NULL, '08:00-24:00', 'Ambos sentidos', 'Todos los días del año', 'Pruebas deportivas restringidas'),
+(1, 'SE-30', 0, 'Sevilla', 22, 'Sevilla', '08:00-24:00', 'Ambos sentidos', 'Todos los días del año', 'Ronda de circunvalación'),
+(1, 'EI-20, EI-600', NULL, 'Isla de Ibiza (Illes Balears)', NULL, NULL, '00:00-24:00', 'Ambos sentidos', 'Todos los días del año', 'Pruebas deportivas restringidas'),
+(1, 'A-6', NULL, 'Comunidad de Madrid', NULL, NULL, '00:00-24:00', 'Ambos sentidos', 'Todos los días del año', 'Pruebas deportivas restringidas'),
+(1, 'M-607', 0, 'Comunidad de Madrid', 36, 'Comunidad de Madrid', '00:00-24:00', 'Ambos sentidos', 'Todos los días del año', 'Pruebas deportivas restringidas'),
+(1, 'N-332', NULL, 'Provincias de Alicante y Valencia', NULL, NULL, '00:00-24:00', 'Ambos sentidos', 'Todos los días del año', 'Pruebas deportivas restringidas'),
+(1, 'N-340', 956.500, 'Provincia de Castellón', 974.463, 'Provincia de Castellón', '00:00-24:00', 'Ambos sentidos', 'Todos los días del año', 'Pruebas deportivas restringidas');

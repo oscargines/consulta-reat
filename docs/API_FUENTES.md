@@ -114,7 +114,21 @@ En `ConsultaViewModel.enriquecerSiAplica`:
 
 El fallo o ausencia de clave NAP **nunca bloquea** la consulta principal.
 
-## 4. Fuentes oficiales
+## 4. Restricciones de circulación y ZBE
+
+La pantalla de restricciones usa DATEX II del NAP, una base ZBE preprocesada y una base propia con los anexos DGT 2026. El detalle de esquemas, prioridades y evaluación está en [Restricciones de circulación](RESTRICCIONES_CIRCULACION.md).
+
+| Fuente | Formato | Endpoint |
+| --- | --- | --- |
+| DGT | DATEX II v3.7 | `https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml` |
+| SCT Cataluña | DATEX II v1.0 | `https://nap.dgt.es/datex2/sct/SituationPublication/all/content.xml` |
+| DT-GV País Vasco | DATEX II v1.0 | `https://nap.dgt.es/datex2/dt-gv/SituationPublication/all/content.xml` |
+| ZBE | SQLite empaquetada | `app/src/main/assets/zbe.db` |
+| Restricciones DGT 2026 | SQLite empaquetada | `app/src/main/assets/restricciones_circulacion.db` |
+
+Los feeds se cachean 10 minutos. La base propia `restricciones_circulacion.db` incluye 447 restricciones DGT 2026, se regenera con `create_restricciones_circulacion_db.py` y tiene prioridad sobre ZBE y DATEX.
+
+## 5. Fuentes oficiales
 
 - [Consulta pública del REAT – Ministerio de Transportes](https://apps.fomento.gob.es/crgt/servlet/ServletController?modulo=datosconsulta&accion=inicio&lang=es&estilo=default)
 - [NAP – Plataforma de Datos Abiertos del Transporte](https://nap.transportes.gob.es)

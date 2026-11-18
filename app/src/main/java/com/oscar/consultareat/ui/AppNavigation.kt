@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,8 +17,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
@@ -36,6 +39,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.tween
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -46,9 +54,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -76,6 +91,8 @@ import com.oscar.consultareat.LocalNfcReaderController
 import com.oscar.consultareat.ui.coeficiente.CoeficienteCaracteristicoScreen
 import com.oscar.consultareat.ui.impresora.BluetoothPrinterScreen
 import com.oscar.consultareat.ui.inicio.PantallaPrincipal
+import com.oscar.consultareat.ui.radiactivos.RadiactivosScreen
+import com.oscar.consultareat.ui.restricciones.RestriccionesScreen
 import com.oscar.consultareat.ui.resultado.ResultadoScreen
 import com.oscar.consultareat.ui.theme.AzulInstitucional
 import com.oscar.consultareat.ui.theme.TextoSecundario
@@ -83,22 +100,33 @@ import com.oscar.consultareat.ui.viewmodel.ConsultaViewModel
 import com.oscar.consultareat.ui.viewmodel.ConsultaViewModelFactory
 import com.oscar.consultareat.ui.viewmodel.UiState
 import java.io.File
+import kotlin.math.cos
+import kotlin.math.sin
 
 private const val TAG = "ConsultaREAT.Navigation"
 
 private const val RUTA_INICIO = "inicio"
 private const val RUTA_CONSULTAS = "consultas"
 private const val RUTA_HISTORIAL = "historial"
+private const val RUTA_RESTRICCIONES = "restricciones"
 private const val RUTA_EXCEPCIONES = "excepciones"
 private const val RUTA_INSPECCION_TRANS_ESCOLAR = "inspeccion-trans-escolar"
 private const val RUTA_INSPECCION_INTERNA = "inspeccion-interna"
 private const val RUTA_ADR = "adr"
 private const val RUTA_ADR_CONSULTA_ONU = "adr-consulta-onu"
 private const val RUTA_ADR_CALCULO_1000 = "adr-calculo-1000"
+private const val RUTA_RADIOACTIVOS = "radiactivos"
 private const val RUTA_BAREMO = "baremo"
 private const val RUTA_ACERCADE = "acercade"
 private const val RUTA_IMPRESORA_BLUETOOTH = "impresora-bluetooth"
 private const val RUTA_COEFICIENTE = "coeficiente-caracteristico"
+
+private val RUTAS_ADR = setOf(
+    RUTA_ADR,
+    RUTA_ADR_CONSULTA_ONU,
+    RUTA_ADR_CALCULO_1000,
+    RUTA_RADIOACTIVOS
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -132,6 +160,7 @@ fun AppNavigation(
 
     var mostrarComentario by remember { mutableStateOf(false) }
     var textoComentario by remember { mutableStateOf("") }
+    var mostrarAvisoImportante by remember { mutableStateOf(false) }
 
     LaunchedEffect(uiState) {
         Log.d(TAG, "uiState cambiado: ${uiState::class.simpleName}, pantallaActual=$pantallaActual")
@@ -168,6 +197,25 @@ fun AppNavigation(
                             popUpTo(navController.graph.startDestinationId) { inclusive = true }
                             launchSingleTop = true
                         }
+                    },
+                    esPantallaAdr = pantallaActual in RUTAS_ADR,
+                    onRadiactivos = {
+                        navController.navigate(RUTA_RADIOACTIVOS) {
+                            popUpTo(RUTA_ADR)
+                            launchSingleTop = true
+                        }
+                    },
+                    onNuevaConsultaOnu = {
+                        navController.navigate(RUTA_ADR_CONSULTA_ONU) {
+                            popUpTo(RUTA_ADR)
+                            launchSingleTop = true
+                        }
+                    },
+                    onNuevoCalculo = {
+                        navController.navigate(RUTA_ADR_CALCULO_1000) {
+                            popUpTo(RUTA_ADR)
+                            launchSingleTop = true
+                        }
                     }
                 )
             }
@@ -183,6 +231,7 @@ fun AppNavigation(
                 PantallaPrincipal(
                     onConsultas = { navController.navigate(RUTA_CONSULTAS) { launchSingleTop = true } },
                     onHistorial = { navController.navigate(RUTA_HISTORIAL) { launchSingleTop = true } },
+                    onRestricciones = { navController.navigate(RUTA_RESTRICCIONES) { launchSingleTop = true } },
                     onExcepciones = { navController.navigate(RUTA_EXCEPCIONES) { launchSingleTop = true } },
                     onInspeccionTransEscolar = {
                         viewModel.nuevaConsulta()
@@ -221,6 +270,11 @@ fun AppNavigation(
                         navController.navigate(RUTA_CONSULTAS) { launchSingleTop = true }
                     },
                     onItemDelete = { viewModel.eliminarHistorial(it) }
+                )
+            }
+            composable(RUTA_RESTRICCIONES) {
+                RestriccionesScreen(
+                    onBack = { navController.navigate(RUTA_INICIO) { launchSingleTop = true } }
                 )
             }
             composable(RUTA_EXCEPCIONES) {
@@ -273,7 +327,15 @@ fun AppNavigation(
                     },
                     onCalculo1000PuntosClick = {
                         navController.navigate(RUTA_ADR_CALCULO_1000) { launchSingleTop = true }
+                    },
+                    onRadiactivosClick = {
+                        navController.navigate(RUTA_RADIOACTIVOS) { launchSingleTop = true }
                     }
+                )
+            }
+            composable(RUTA_RADIOACTIVOS) {
+                RadiactivosScreen(
+                    onBack = { navController.popBackStack() }
                 )
             }
             composable(RUTA_ADR_CONSULTA_ONU) {
@@ -325,6 +387,80 @@ fun AppNavigation(
                 }
             }
         )
+    }
+
+var tituloRojo by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(1500)
+            tituloRojo = !tituloRojo
+        }
+    }
+    val colorTitulo: Color = if (tituloRojo) Color.Red else Color.Black
+
+    AnimatedVisibility(visible = mostrarAvisoImportante) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Box(
+                modifier = Modifier
+                    .background(Color.Red.copy(alpha = 0.10f))
+                    .clip(RoundedCornerShape(16.dp))
+                    .padding(10.dp)
+            ) {
+                AlertDialog(
+                    onDismissRequest = { mostrarAvisoImportante = false },
+                    title = {
+                        Text(
+                            text = "IMPORTANTE",
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = colorTitulo,
+                            fontWeight = FontWeight.Bold
+                        )
+                    },
+                    text = {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = buildAnnotatedString {
+                                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                        append("TIEMPO: ")
+                                    }
+                                    append("No pierda tiempo inspeccionando el transporte; a más tiempo, mayor exposición radiactiva.")
+                                },
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            Text(
+                                text = buildAnnotatedString {
+                                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                        append("DISTANCIA: ")
+                                    }
+                                    append("Manténgase alejado del material susceptible de emitir radiación; si tiene dudas, haga fotografías y aumente la distancia al objeto.")
+                                },
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            Text(
+                                text = buildAnnotatedString {
+                                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                        append("BLINDAJE: ")
+                                    }
+                                    append("Ponga entre usted y el objeto otros elementos que hagan de mampara; protéjase.")
+                                },
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    },
+                    confirmButton = {
+                        TextButton(onClick = { mostrarAvisoImportante = false }) {
+                            Text("Aceptar")
+                        }
+                    }
+                )
+            }
+        }
     }
 avisoSinResultados?.let { mensaje ->
         AlertDialog(
@@ -391,11 +527,51 @@ avisoSinResultados?.let { mensaje ->
     }
 }
 
+private val IconoRadiactivo: ImageVector by lazy {
+    fun punto(radio: Float, anguloGrados: Double): Pair<Float, Float> {
+        val rad = Math.toRadians(anguloGrados)
+        val x = 12.0 + radio * cos(rad)
+        val y = 12.0 + radio * sin(rad)
+        return x.toFloat() to y.toFloat()
+    }
+
+    ImageVector.Builder(
+        name = "Radioactive",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f
+    ).apply {
+        path(fill = SolidColor(Color.Black)) {
+            listOf(90.0, 210.0, -30.0).forEach { centro ->
+                val inicio = punto(10f, centro - 32.5)
+                val finExterior = punto(10f, centro + 32.5)
+                val inicioInterior = punto(5f, centro - 32.5)
+                val finInterior = punto(5f, centro + 32.5)
+                moveTo(inicio.first, inicio.second)
+                arcTo(10f, 10f, 0f, false, true, finExterior.first, finExterior.second)
+                lineTo(finInterior.first, finInterior.second)
+                arcTo(5f, 5f, 0f, false, false, inicioInterior.first, inicioInterior.second)
+                close()
+            }
+            val radioPunto = 2.5f
+            moveTo(12f - radioPunto, 12f)
+            arcTo(radioPunto, radioPunto, 0f, false, true, 12f + radioPunto, 12f)
+            arcTo(radioPunto, radioPunto, 0f, false, true, 12f - radioPunto, 12f)
+            close()
+        }
+    }.build()
+}
+
 @Composable
 private fun BarraInferior(
     pantallaActual: String?,
     onSelect: (String) -> Unit,
-    onNuevaConsulta: () -> Unit
+    onNuevaConsulta: () -> Unit,
+    esPantallaAdr: Boolean = false,
+    onRadiactivos: () -> Unit = {},
+    onNuevaConsultaOnu: () -> Unit = {},
+    onNuevoCalculo: () -> Unit = {}
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
@@ -414,48 +590,80 @@ private fun BarraInferior(
                 onClick = { onSelect(RUTA_INICIO) },
                 modifier = Modifier.weight(1f)
             )
-            ElementoInferior(
-                etiqueta = "Consultas",
-                icono = if (pantallaActual == RUTA_CONSULTAS) Icons.Filled.ListAlt else Icons.Outlined.ListAlt,
-                seleccionado = pantallaActual == RUTA_CONSULTAS,
-                onClick = { onSelect(RUTA_CONSULTAS) },
-                modifier = Modifier.weight(1f)
-            )
-            androidx.compose.material3.IconButton(
-                onClick = onNuevaConsulta,
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .padding(horizontal = 4.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(50.dp)
-                        .clip(CircleShape)
-                        .background(AzulInstitucional),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Add,
-                        contentDescription = "Nueva consulta",
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(28.dp)
-                    )
-                }
+            if (esPantallaAdr) {
+                ElementoInferior(
+                    etiqueta = "Radiactivos",
+                    icono = IconoRadiactivo,
+                    seleccionado = pantallaActual == RUTA_RADIOACTIVOS,
+                    onClick = onRadiactivos,
+                    modifier = Modifier.weight(1f)
+                )
+                BotonNuevaConsulta(
+                    onClick = onNuevaConsultaOnu,
+                    contentDescription = "Nueva consulta ONU"
+                )
+                ElementoInferior(
+                    etiqueta = "Calculadora",
+                    icono = Icons.Filled.Calculate,
+                    seleccionado = pantallaActual == RUTA_ADR_CALCULO_1000,
+                    onClick = onNuevoCalculo,
+                    modifier = Modifier.weight(1f)
+                )
+            } else {
+                ElementoInferior(
+                    etiqueta = "Consultas",
+                    icono = if (pantallaActual == RUTA_CONSULTAS) Icons.Filled.ListAlt else Icons.Outlined.ListAlt,
+                    seleccionado = pantallaActual == RUTA_CONSULTAS,
+                    onClick = { onSelect(RUTA_CONSULTAS) },
+                    modifier = Modifier.weight(1f)
+                )
+                BotonNuevaConsulta(
+                    onClick = onNuevaConsulta,
+                    contentDescription = "Nueva consulta"
+                )
+                ElementoInferior(
+                    etiqueta = "Historial",
+                    icono = if (pantallaActual == RUTA_HISTORIAL) Icons.Filled.History else Icons.Outlined.History,
+                    seleccionado = pantallaActual == RUTA_HISTORIAL,
+                    onClick = { onSelect(RUTA_HISTORIAL) },
+                    modifier = Modifier.weight(1f)
+                )
             }
-            ElementoInferior(
-                etiqueta = "Historial",
-                icono = if (pantallaActual == RUTA_HISTORIAL) Icons.Filled.History else Icons.Outlined.History,
-                seleccionado = pantallaActual == RUTA_HISTORIAL,
-                onClick = { onSelect(RUTA_HISTORIAL) },
-                modifier = Modifier.weight(1f)
-            )
             ElementoInferior(
                 etiqueta = "Acerca de",
                 icono = if (pantallaActual == RUTA_ACERCADE) Icons.Filled.Info else Icons.Outlined.Info,
                 seleccionado = pantallaActual == RUTA_ACERCADE,
                 onClick = { onSelect(RUTA_ACERCADE) },
                 modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun RowScope.BotonNuevaConsulta(
+    onClick: () -> Unit,
+    contentDescription: String
+) {
+    androidx.compose.material3.IconButton(
+        onClick = onClick,
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxHeight()
+            .padding(horizontal = 4.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(50.dp)
+                .clip(CircleShape)
+                .background(AzulInstitucional),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Add,
+                contentDescription = contentDescription,
+                tint = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.size(28.dp)
             )
         }
     }

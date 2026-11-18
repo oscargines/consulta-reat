@@ -1,0 +1,50 @@
+INSERT INTO restricciones (tipo_id, carretera, pk_inicio, poblacion_inicio, pk_final, poblacion_final, duracion, sentido, periodo_o_fecha, observaciones) VALUES
+-- Viernes enero-marzo y 4-18 dic
+(2, 'N-230', 64.1, 'Benabarre', 116.1, 'Santoréns', '17:00-24:00', 'Frontera Francia', 'Viernes entre enero y marzo, y entre 4 y 18 de diciembre', 'Excepto destino residencia habitual, domiciliación vehículo o base empresa'),
+(2, 'N-230', 119.5, 'Buira', 120.9, 'Bonansa', '17:00-24:00', 'Frontera Francia', 'Viernes entre enero y marzo, y entre 4 y 18 de diciembre', 'Excepto destino residencia habitual, domiciliación vehículo o base empresa'),
+(2, 'N-230', 133.6, 'Ginaste', 149.2, 'Aneto', '17:00-24:00', 'Frontera Francia', 'Viernes entre enero y marzo, y entre 4 y 18 de diciembre', 'Excepto destino residencia habitual, domiciliación vehículo o base empresa'),
+-- Sábados junio, julio y agosto
+(2, 'A-49', 0, 'Camas', 23, 'Huévar del Aljarafe', '10:00-14:00', 'Ayamonte', 'Todos los sábados de junio, julio y agosto', NULL),
+(2, 'AP-4', 13.5, 'Dos Hermanas', 78, 'Jerez de la Frontera', '10:00-13:00', 'Cádiz', 'Todos los sábados de junio, julio y agosto', NULL),
+(2, 'N-4', 573, 'Los Palacios y Villafranca', 627, 'Jerez de la Frontera', '10:00-13:00', 'Cádiz', 'Todos los sábados de junio, julio y agosto', NULL),
+-- Sábados, domingos y festivos julio y agosto
+(2, 'A-483', 0, 'Bollullos Par Cd.-enlace A-49', 41.33, 'Matalascañas', '11:00-22:00', 'Ambos sentidos', 'Sábados, domingos y festivos de julio y agosto', NULL),
+(2, 'A-497', 0, 'Huelva', 17.05, 'Punta Umbría', '11:00-22:00', 'Ambos sentidos', 'Sábados, domingos y festivos de julio y agosto', NULL),
+(2, 'A-5056', 0, 'Lepe', 4.8, 'La Antilla', '11:00-22:00', 'Ambos sentidos', 'Sábados, domingos y festivos de julio y agosto', NULL),
+(2, 'A-5076', 0, 'Lepe (N-431)', 5.4, 'La Antilla (A-5056)', '11:00-22:00', 'Ambos sentidos', 'Sábados, domingos y festivos de julio y agosto', NULL),
+(2, 'A-370', 0, 'Los Gallardos', 12.16, 'Garrucha', '11:00-22:00', 'Ambos sentidos', 'Sábados, domingos y festivos de julio y agosto', NULL),
+(2, 'A-8', 139.2, 'Castro-Urdiales', 169, 'Laredo', '11:00-14:00', 'Santander', 'Sábados, domingos y festivos de julio y agosto', NULL),
+(2, 'A-8', 169, 'Laredo', 139.2, 'Castro-Urdiales', '16:00-22:00', 'Bilbao', 'Sábados, domingos y festivos de julio y agosto', NULL),
+-- Domingos enero-marzo y 6-27 dic
+(2, 'N-230', 149.2, 'Aneto', 133.6, 'Ginaste', '13:00-20:00', 'Benabarre', 'Domingos entre enero y marzo, y entre 6 y 27 de diciembre', NULL),
+(2, 'N-230', 120.9, 'Bonansa', 119.5, 'Buira', '13:00-20:00', 'Benabarre', 'Domingos entre enero y marzo, y entre 6 y 27 de diciembre', NULL),
+(2, 'N-230', 116.1, 'Santoréns', 64.1, 'Benabarre', '13:00-20:00', 'Benabarre', 'Domingos entre enero y marzo, y entre 6 y 27 de diciembre', NULL),
+-- Domingos de junio
+(2, 'A-49', 76.9, 'San Juan del Puerto', 0, 'Camas', '15:00-24:00', 'Sevilla', 'Todos los domingos de junio', NULL),
+(2, 'AP-4', 78, 'Jerez de la Frontera', 13.5, 'Dos Hermanas', '16:00-20:00', 'Sevilla', 'Todos los domingos de junio', NULL),
+(2, 'N-4', 627, 'Jerez de la Frontera', 573, 'Los Palacios y Villafranca', '16:00-20:00', 'Sevilla', 'Todos los domingos de junio', NULL),
+(2, 'A-45', 142, 'Málaga', 115, 'Alto Las Pedrizas', '17:00-24:00', 'Córdoba', 'Todos los domingos de junio', NULL),
+-- Domingos y festivos julio y agosto
+(2, 'AP-4', 78, 'Jerez de la Frontera', 13.5, 'Dos Hermanas', '16:00-20:00', 'Sevilla', 'Domingos y festivos de julio y agosto', NULL),
+(2, 'N-4', 627, 'Jerez de la Frontera', 573, 'Los Palacios y Villafranca', '16:00-20:00', 'Sevilla', 'Domingos y festivos de julio y agosto', NULL),
+(2, 'N-230', 149.2, 'Aneto', 133.6, 'Ginaste', '17:00-22:00', 'Benabarre', 'Domingos y festivos de julio y agosto', NULL),
+(2, 'N-230', 120.9, 'Bonansa', 119.5, 'Buira', '17:00-22:00', 'Benabarre', 'Domingos y festivos de julio y agosto', NULL),
+(2, 'N-230', 116.1, 'Santoréns', 64.1, 'Benabarre', '17:00-22:00', 'Benabarre', 'Domingos y festivos de julio y agosto', NULL),
+-- Domingos y festivos 28 junio al 6 septiembre
+(2, 'A-1', 118.3, 'Boceguillas', 11.8, 'Madrid (enlace M-40)', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'A-2', 107, 'Mirabueno', 10.8, 'Madrid (enlace M-40)', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'A-3', 177, 'Atalaya del Cañavate', 6.9, 'Madrid (enlace M-40)', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'A-5', 75, 'Maqueda', 11.8, 'Madrid (enlace M-40)', '21:00-24:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'A-6', 123, 'Arévalo', 110, 'Adanero', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'AP-6', 110, 'Adanero', 60.5, 'San Rafael', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'A-6', 22.3, 'Las Rozas (enlace M-50)', 6.8, 'Madrid', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'N-6', 110, 'Adanero', 42.5, 'Collado Villalba', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'AP-51', 104.8, 'Ávila', 81.8, 'Villacastín (enlace AP-6)', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'AP-61', 88.55, 'Segovia', 61.50, 'San Rafael (enlace AP-6)', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'N-110', 246, 'Berrocalejo Aragona', 228, 'Villacastín (enlace AP-6)', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'N-603', 74.9, 'Otero de Herreros', 64, 'San Rafael (enlace AP-6)', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'M-501', 59.5, 'S. Martín de Valdeiglesias', 0, 'Madrid (enlace M-40)', '21:00-23:00', 'Entrada Madrid', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'A-45', 142, 'Málaga', 115, 'Alto Las Pedrizas', '17:00-24:00', 'Córdoba', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'A-49', 0, 'Camas', 50, 'Bollullos Par del Condado', '15:00-24:00', 'Ayamonte', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'A-49', 76.9, 'San Juan del Puerto', 0, 'Camas', '15:00-24:00', 'Sevilla', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL),
+(2, 'N-630', 782, 'El Garrobo', 810, 'Camas', '10:00-14:00', 'Ambos sentidos', 'Domingos y festivos entre 28 de junio y 6 de septiembre', NULL);

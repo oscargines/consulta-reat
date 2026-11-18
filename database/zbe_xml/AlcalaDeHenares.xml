@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<payload xsi:type="conz:ControlledZoneTablePublication" xmlns:com="http://levelC/schema/3/common" xmlns:par="http://levelC/schema/3/parking" xmlns:loc="http://levelC/schema/3/locationReferencing" xmlns:ns5="http://levelC/schema/3/commonExtension" xmlns:tra="http://levelC/schema/3/trafficRegulation" xmlns:locex="http://levelC/schema/3/locationExtension" xmlns:conz="http://levelC/schema/3/controlledZone" xmlns:d2="http://levelC/schema/3/d2Payload" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <com:publicationTime>2025-12-02T09:48:25.954Z</com:publicationTime>
+    <com:publicationCreator>
+        <com:country>ES</com:country>
+        <com:nationalIdentifier>DGT</com:nationalIdentifier>
+    </com:publicationCreator>
+    <conz:controlledZoneTable>
+        <conz:controlledZone id="28005_Ayuntamiento de Alcalá de Henares">
+            <conz:name>
+                <com:values>
+                    <com:value lang="ES">Ayuntamiento de Alcalá de Henares</com:value>
+                </com:values>
+            </conz:name>
+            <conz:controlledZoneDescription>
+                <com:values>
+                    <com:value lang="ES"> Se podrá acceder sin restricciones mientras que no se superen en dos estaciones de medida durante dos horas consecutivas y una de ellas en Alcalá los 180 microgramos por m3 de NO2. En caso de restricciones, se limitará el acceso por etiquetas (0, ECO, B y C) indicando la información ellos en los paneles situados en aquellos accesos.  </com:value>
+                </com:values>
+            </conz:controlledZoneDescription>
+            <conz:controlledZoneRecordVersionTime>2025-10-27T11:18:46.622Z</conz:controlledZoneRecordVersionTime>
+            <conz:urlForFurtherInformation>https://movilidad.ayto-alcaladehenares.es/zon/</conz:urlForFurtherInformation>
+            <conz:status>active</conz:status>
+            <conz:trafficRegulationOrder>
+                <tra:trafficRegulation>
+                    <tra:typeOfRegulation xsi:type="tra:AccessRestriction">
+                        <tra:accessRestrictionType>noEntry</tra:accessRestrictionType>
+                    </tra:typeOfRegulation>
+                    <tra:condition xsi:type="tra:ConditionSet">
+                        <tra:operator>and</tra:operator>
+                        <tra:conditions xsi:type="tra:LocationCondition">
+                            <tra:implementedLocation xsi:type="loc:LocationGroupByList">
+                                <loc:locationContainedInGroup xsi:type="loc:AreaLocation">
+                                    <loc:openlrAreaLocationReference xsi:type="loc:OpenlrPolygonLocationReference">
+                                        <loc:openlrPolygonCorners>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.483036</loc:latitude>
+                                                <loc:longitude>-3.3589797</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.48336</loc:latitude>
+                                                <loc:longitude>-3.3602622</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.485104</loc:latitude>
+                                                <loc:longitude>-3.361409</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.485966</loc:latitude>
+                                                <loc:longitude>-3.3620992</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.484795</loc:latitude>
+                                                <loc:longitude>-3.364976</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.484158</loc:latitude>
+                                                <loc:longitude>-3.3682175</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.483646</loc:latitude>
+                                                <loc:longitude>-3.371218</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.48237</loc:latitude>
+                                                <loc:longitude>-3.3737915</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.480724</loc:latitude>
+                                                <loc:longitude>-3.3729084</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.480732</loc:latitude>
+                                                <loc:longitude>-3.3735068</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.481094</loc:latitude>
+                                                <loc:longitude>-3.3734775</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.48111</loc:latitude>
+                                                <loc:longitude>-3.3735857</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.480732</loc:latitude>
+                                                <loc:longitude>-3.3735993</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.48053</loc:latitude>
+                                                <loc:longitude>-3.3738475</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.480434</loc:latitude>
+                                                <loc:longitude>-3.3740895</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.4784</loc:latitude>
+                                                <loc:longitude>-3.3730335</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.478672</loc:latitude>
+                                                <loc:longitude>-3.3722336</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.47781</loc:latitude>
+                                                <loc:longitude>-3.3707106</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.477516</loc:latitude>
+                                                <loc:longitude>-3.3691926</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.47733</loc:latitude>
+                                                <loc:longitude>-3.3678956</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.477203</loc:latitude>
+                                                <loc:longitude>-3.3669806</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.478275</loc:latitude>
+                                                <loc:longitude>-3.3651183</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.479263</loc:latitude>
+                                                <loc:longitude>-3.3640094</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.479565</loc:latitude>
+                                                <loc:longitude>-3.3628743</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.481777</loc:latitude>
+                                                <loc:longitude>-3.3588865</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                            <loc:openlrCoordinates>
+                                                <loc:latitude>40.483036</loc:latitude>
+                                                <loc:longitude>-3.3589797</loc:longitude>
+                                            </loc:openlrCoordinates>
+                                        </loc:openlrPolygonCorners>
+                                    </loc:openlrAreaLocationReference>
+                                </loc:locationContainedInGroup>
+                            </tra:implementedLocation>
+                        </tra:conditions>
+                        <tra:conditions xsi:type="tra:ConditionSet">
+                            <tra:negate>true</tra:negate>
+                            <tra:operator>or</tra:operator>
+                            <tra:conditions xsi:type="conz:NonCodableCondition">
+                                <tra:active>true</tra:active>
+                                <conz:condition>
+                                    <com:values>
+                                        <com:value lang="ES">0</com:value>
+                                    </com:values>
+                                </conz:condition>
+                                <conz:type>stickerCondition</conz:type>
+                            </tra:conditions>
+                            <tra:conditions xsi:type="conz:NonCodableCondition">
+                                <tra:active>true</tra:active>
+                                <conz:condition>
+                                    <com:values>
+                                        <com:value lang="ES">ECO</com:value>
+                                    </com:values>
+                                </conz:condition>
+                                <conz:type>stickerCondition</conz:type>
+                            </tra:conditions>
+                            <tra:conditions xsi:type="conz:NonCodableCondition">
+                                <tra:active>true</tra:active>
+                                <conz:condition>
+                                    <com:values>
+                                        <com:value lang="ES">C</com:value>
+                                    </com:values>
+                                </conz:condition>
+                                <conz:type>stickerCondition</conz:type>
+                            </tra:conditions>
+                            <tra:conditions xsi:type="conz:NonCodableCondition">
+                                <tra:active>true</tra:active>
+                                <conz:condition>
+                                    <com:values>
+                                        <com:value lang="ES">B</com:value>
+                                    </com:values>
+                                </conz:condition>
+                                <conz:type>stickerCondition</conz:type>
+                            </tra:conditions>
+                        </tra:conditions>
+                        <tra:conditions xsi:type="tra:ValidityCondition">
+                            <tra:implementedValidity>
+                                <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+                                <com:validityTimeSpecification>
+                                    <com:overallStartTime>2025-10-27T12:20:00.000+01:00</com:overallStartTime>
+                                    <com:validPeriod>
+                                        <com:periodName>
+                                            <com:values>
+                                                <com:value lang="ES">L</com:value>
+                                            </com:values>
+                                        </com:periodName>
+                                        <com:recurringTimePeriodOfDay>
+                                            <com:startTimeOfPeriod>00:00:00Z</com:startTimeOfPeriod>
+                                            <com:endTimeOfPeriod>23:59:59Z</com:endTimeOfPeriod>
+                                        </com:recurringTimePeriodOfDay>
+                                    </com:validPeriod>
+                                    <com:validPeriod>
+                                        <com:periodName>
+                                            <com:values>
+                                                <com:value lang="ES">F</com:value>
+                                            </com:values>
+                                        </com:periodName>
+                                        <com:recurringTimePeriodOfDay>
+                                            <com:startTimeOfPeriod>00:00:00Z</com:startTimeOfPeriod>
+                                            <com:endTimeOfPeriod>23:59:59Z</com:endTimeOfPeriod>
+                                        </com:recurringTimePeriodOfDay>
+                                        <com:recurringSpecialDay>
+                                            <com:intersectWithApplicableDays>false</com:intersectWithApplicableDays>
+                                            <com:specialDayType>publicHoliday</com:specialDayType>
+                                        </com:recurringSpecialDay>
+                                    </com:validPeriod>
+                                </com:validityTimeSpecification>
+                            </tra:implementedValidity>
+                        </tra:conditions>
+                    </tra:condition>
+                </tra:trafficRegulation>
+            </conz:trafficRegulationOrder>
+        </conz:controlledZone>
+    </conz:controlledZoneTable>
+</payload>
