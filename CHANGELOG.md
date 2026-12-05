@@ -1,5 +1,11 @@
 # Changelog
 
+## Versión 1.6.5
+
+- Se incrementó el versionCode de 16 a 17 porque el 16 ya estaba consumido en Google Play Console.
+- Se actualizó el versionName de "1.6.4" a "1.6.5".
+- Sin cambios funcionales adicionales respecto a la 1.6.4.
+
 ## Versión 1.6.4
 
 ### Mapa de restricciones: globo rediseñado, foco en el listado y mapa a pantalla completa
