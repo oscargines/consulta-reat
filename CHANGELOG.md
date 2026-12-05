@@ -1,5 +1,23 @@
 # Changelog
 
+## Versión 1.6.4
+
+### Mapa de restricciones: globo rediseñado, foco en el listado y mapa a pantalla completa
+
+- **Globo del marcador rediseñado**: se sustituyó el burbuja por defecto de osmdroid por una burbuja con la apariencia visual del resto de la aplicación (tarjeta blanca, bordes redondeados, borde suave, colita anclada al marcador). Muestra carretera/acceso (título), tipo de restricción, sentido e incidencia, ocultando las filas sin datos.
+- **Pulsar el globo enfoca el listado**: al pulsar sobre el globo de una restricción, la vista se desplaza y centra en la correspondiente tarjeta del listado, resaltándola con fondo y borde en color institucional.
+- **Mapa a pantalla completa**: se añadió un botón de pantalla completa sobre el mapa que expande el mapa a todo el alto de la pantalla; un segundo botón permite volver a la vista partida. El botón atrás sale primero de pantalla completa antes de navegar fuera de la pantalla.
+- Se incrementó el versionCode de 15 a 16.
+- Se actualizó el versionName de "1.6.3" a "1.6.4".
+
+## Versión 1.6.3
+
+### Distribución
+
+- Se incrementó el versionCode de 14 a 15.
+- Se actualizó el versionName de "1.6.2" a "1.6.3".
+- Sin cambios funcionales: se mantiene el mismo código y la misma firma para permitir la actualización in-place desde la distribución manual a Google Play.
+
 ## Versión 1.6.2
 
 ### Coeficiente característico: detección de indicios de manipulación

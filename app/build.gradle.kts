@@ -29,8 +29,8 @@ android {
         applicationId = "com.oscar.consultareat"
         minSdk = 31
         targetSdk = 37
-        versionCode = 14
-        versionName = "1.6.2"
+        versionCode = 16
+        versionName = "1.6.4"
 
         val localProps = rootProject.file("local.properties")
         val napApiKey = if (localProps.exists()) {
@@ -48,9 +48,14 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release")
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             optimization {
-                enable = false
+                enable = true
             }
         }
     }
@@ -98,6 +103,7 @@ dependencies {
     implementation(libs.squareup.okhttp)
     implementation(libs.squareup.okhttp.logging)
     implementation(libs.jsoup)
+    implementation(libs.jackson.databind)
     implementation(libs.mlkit.text.recognition)
     implementation(libs.osmdroid.android)
     implementation(libs.androidx.camera.core)

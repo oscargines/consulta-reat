@@ -10,8 +10,10 @@ import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.BackHandler
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,11 +30,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Fullscreen
+import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Refresh
@@ -72,6 +77,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -125,6 +131,15 @@ fun RestriccionesScreen(
     val evaluator = remember { RestriccionEvaluator() }
 
     var centrado by remember { mutableStateOf(false) }
+    var mapaCompleto by rememberSaveable { mutableStateOf(false) }
+    var restriccionSeleccionada by rememberSaveable { mutableStateOf<String?>(null) }
+    val listState = rememberLazyListState()
+    val onSeleccionarRestriccion = remember {
+        { key: String ->
+            restriccionSeleccionada = key
+            mapaCompleto = false
+        }
+    }
     val mapView = remember {
         Configuration.getInstance().load(
             context,
@@ -165,8 +180,12 @@ fun RestriccionesScreen(
         }
     }
 
+    BackHandler(enabled = mapaCompleto) {
+        mapaCompleto = false
+    }
+
     LaunchedEffect(state.resultado, state.ubicacion, state.provinciaActual) {
-        actualizarMapa(mapView, context, state, evaluator)
+        actualizarMapa(mapView, context, state, evaluator, onSeleccionarRestriccion)
         val ubicacion = state.ubicacion
         if (!centrado && ubicacion != null) {
             mapView.controller.setZoom(13.0)
@@ -174,6 +193,23 @@ fun RestriccionesScreen(
             centrado = true
         }
         mapView.invalidate()
+    }
+
+    LaunchedEffect(restriccionSeleccionada, mapaCompleto, state.resultado) {
+        val seleccionada = restriccionSeleccionada ?: return@LaunchedEffect
+        if (mapaCompleto) return@LaunchedEffect
+
+        var index = 0
+        for (grupo in state.resultado.grupos) {
+            index++ // Cabecera de provincia.
+            for (restriccion in grupo.restricciones) {
+                if ("${grupo.provincia}-${restriccion.id}" == seleccionada) {
+                    listState.animateScrollToItem(index)
+                    return@LaunchedEffect
+                }
+                index++
+            }
+        }
     }
 
     Scaffold(
@@ -217,21 +253,39 @@ fun RestriccionesScreen(
                 shape = RoundedCornerShape(0.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(if (mapaCompleto) Modifier.weight(1f) else Modifier)
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(290.dp)
+                        .then(if (mapaCompleto) Modifier.fillMaxSize() else Modifier.height(290.dp))
                 ) {
                     AndroidView(
                         factory = { mapView },
                         modifier = Modifier.fillMaxSize()
                     )
+                    IconButton(
+                        onClick = { mapaCompleto = !mapaCompleto },
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(12.dp)
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color.White)
+                            .border(1.dp, BordeSuave, RoundedCornerShape(12.dp))
+                    ) {
+                        Icon(
+                            imageVector = if (mapaCompleto) Icons.Filled.FullscreenExit else Icons.Filled.Fullscreen,
+                            contentDescription = if (mapaCompleto) "Salir de pantalla completa" else "Ver mapa a pantalla completa",
+                            tint = AzulInstitucional
+                        )
+                    }
                 }
             }
 
-            if (!state.permisosConcedidos) {
+            if (!mapaCompleto && !state.permisosConcedidos) {
                 AvisoPermiso(
                     gpsActivado = state.gpsActivado,
                     onPedirPermiso = {
@@ -246,7 +300,7 @@ fun RestriccionesScreen(
                         context.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
                     }
                 )
-            } else if (!state.gpsActivado) {
+            } else if (!mapaCompleto && !state.gpsActivado) {
                 AvisoGps(
                     onAbrirAjustes = {
                         context.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
@@ -254,16 +308,20 @@ fun RestriccionesScreen(
                 )
             }
 
-            BarraEstado(state, viewModel::refrescar)
+            if (!mapaCompleto) {
+                BarraEstado(state, viewModel::refrescar)
+            }
 
-            if (!state.dbPropiaDisponible || !state.zbeDisponible) {
+            if (!mapaCompleto && (!state.dbPropiaDisponible || !state.zbeDisponible)) {
                 AvisoDatosLocales(
                     dbPropia = state.dbPropiaDisponible,
                     zbe = state.zbeDisponible
                 )
             }
 
-            if (state.cargando) {
+            if (mapaCompleto) {
+                // El mapa ocupa el espacio disponible; el resto de la pantalla queda oculto.
+            } else if (state.cargando) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -276,6 +334,7 @@ fun RestriccionesScreen(
                 SinDatos(state)
             } else {
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier.weight(1f),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
                         start = 14.dp,
@@ -297,6 +356,7 @@ fun RestriccionesScreen(
                                 restriccion = restriccion,
                                 ubicacion = state.ubicacion,
                                 evaluator = evaluator,
+                                seleccionada = "${grupo.provincia}-${restriccion.id}" == restriccionSeleccionada,
                                 onAbrirFuente = { url ->
                                     if (url.isNotBlank()) {
                                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
@@ -573,14 +633,22 @@ private fun TarjetaRestriccion(
     restriccion: RestriccionCirculacion,
     ubicacion: UbicacionActual?,
     evaluator: RestriccionEvaluator,
+    seleccionada: Boolean,
     onAbrirFuente: (String) -> Unit
 ) {
     val distancia = ubicacion?.let { evaluator.distanciaA(restriccion, it.lat, it.lon) }
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(
+            containerColor = if (seleccionada) AzulClaro.copy(alpha = 0.45f) else Color.White
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(
+                if (seleccionada) Modifier.border(1.5.dp, AzulInstitucional, RoundedCornerShape(16.dp))
+                else Modifier
+            )
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -768,7 +836,8 @@ private fun actualizarMapa(
     mapView: MapView,
     context: Context,
     state: RestriccionesUiState,
-    evaluator: RestriccionEvaluator
+    evaluator: RestriccionEvaluator,
+    onSeleccionarRestriccion: (String) -> Unit
 ) {
     mapView.overlays.clear()
     mapView.overlays.add(CopyrightOverlay(context))
@@ -780,11 +849,20 @@ private fun actualizarMapa(
             icon = iconoMapa(context, IconoMarcador.MY_LOCATION, ColorMarcador.AZUL)
             title = "Tu ubicación"
             snippet = ubicacion.precisionMetros?.let { "Precisión aproximada: ${it.toInt()} m" }
+            infoWindow = RestriccionInfoWindow(
+                mapView = mapView,
+                titulo = title,
+                incidencia = snippet
+            )
         }
         mapView.overlays.add(marcador)
     }
 
-    state.resultado.grupos.flatMap { it.restricciones }.forEach { restriccion ->
+    state.resultado.grupos.flatMap { grupo ->
+        grupo.restricciones.map { restriccion ->
+            "${grupo.provincia}-${restriccion.id}" to restriccion
+        }
+    }.forEach { (key, restriccion) ->
         val color = colorOrigen(restriccion.origen)
 
         val poligono = restriccion.poligono
@@ -796,6 +874,7 @@ private fun actualizarMapa(
                 strokeWidth = 2.5f
                 title = restriccion.accesoCiudad ?: restriccion.nombreParaMapa()
                 snippet = restriccion.textoVehiculos()
+                infoWindow = infoWindowRestriccion(mapView, restriccion, onSeleccionarRestriccion, key)
             }
             mapView.overlays.add(overlay)
             GeoUtils.centroidePoligono(poligono)?.let { centro ->
@@ -807,6 +886,7 @@ private fun actualizarMapa(
                     aplicarEstilo(context, estilo)
                     title = restriccion.accesoCiudad ?: restriccion.nombreParaMapa()
                     snippet = restriccion.textoVehiculos()
+                    infoWindow = infoWindowRestriccion(mapView, restriccion, onSeleccionarRestriccion, key)
                 }
                 mapView.overlays.add(marcadorArea)
             }
@@ -821,6 +901,7 @@ private fun actualizarMapa(
                 this.color = color.toArgb()
                 width = 5.0f
                 title = restriccion.nombreParaMapa()
+                infoWindow = infoWindowRestriccion(mapView, restriccion, onSeleccionarRestriccion, key)
             }
             mapView.overlays.add(linea)
         }
@@ -839,11 +920,26 @@ private fun actualizarMapa(
                     restriccion.sentido,
                     restriccion.descripcion
                 ).joinToString(" · ")
+                infoWindow = infoWindowRestriccion(mapView, restriccion, onSeleccionarRestriccion, key)
             }
             mapView.overlays.add(marcador)
         }
     }
 }
+
+private fun infoWindowRestriccion(
+    mapView: MapView,
+    restriccion: RestriccionCirculacion,
+    onSeleccionarRestriccion: (String) -> Unit,
+    key: String
+) = RestriccionInfoWindow(
+    mapView = mapView,
+    titulo = restriccion.nombreParaMapa(),
+    tipo = restriccion.tipo.etiqueta,
+    sentido = restriccion.sentido,
+    incidencia = restriccion.descripcion,
+    onVerEnListado = { onSeleccionarRestriccion(key) }
+)
 
 private fun Marker.aplicarEstilo(context: Context, estilo: EstiloMarcador) {
     icon = iconoMapa(context, estilo.icono, estilo.color)
